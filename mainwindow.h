@@ -19,7 +19,7 @@ private:
     Ui::MainWindow *ui;
 
 private slots:
-    void on_enterButton_clicked();
+    void on_loginButton_clicked();
     void enter_pressed();
 };
 #endif // MAINWINDOW_H
