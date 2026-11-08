@@ -18,7 +18,7 @@
     <item>
      <widget class="QStackedWidget" name="stackedWidget">
       <property name="currentIndex">
-       <number>1</number>
+       <number>0</number>
       </property>
       <widget class="QWidget" name="loginPage">
        <layout class="QHBoxLayout" name="horizontalLayout">
@@ -38,20 +38,7 @@
         <item>
          <layout class="QVBoxLayout" name="verticalLayout">
           <item>
-           <spacer name="verticalSpacer_3">
-            <property name="orientation">
-             <enum>Qt::Vertical</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>40</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QLabel" name="dragonEndPos">
+           <widget class="QLabel" name="titleLabel">
             <property name="font">
              <font>
               <pointsize>36</pointsize>
@@ -69,25 +56,12 @@
            </widget>
           </item>
           <item>
-           <spacer name="verticalSpacer">
-            <property name="orientation">
-             <enum>Qt::Vertical</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>222</height>
-             </size>
-            </property>
-           </spacer>
-          </item>
-          <item>
-           <widget class="QLineEdit" name="username">
+           <widget class="QLineEdit" name="loginEdit">
             <property name="alignment">
              <set>Qt::AlignCenter</set>
             </property>
             <property name="placeholderText">
-             <string>Username</string>
+             <string>Name/Username</string>
             </property>
             <property name="clearButtonEnabled">
              <bool>false</bool>
@@ -100,19 +74,6 @@
              <string>Login</string>
             </property>
            </widget>
-          </item>
-          <item>
-           <spacer name="verticalSpacer_2">
-            <property name="orientation">
-             <enum>Qt::Vertical</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>20</width>
-              <height>222</height>
-             </size>
-            </property>
-           </spacer>
           </item>
          </layout>
         </item>
@@ -130,21 +91,6 @@
          </spacer>
         </item>
        </layout>
-      </widget>
-      <widget class="QWidget" name="customerPage">
-       <widget class="QLabel" name="loggedInLabel">
-        <property name="geometry">
-         <rect>
-          <x>9</x>
-          <y>9</y>
-          <width>241</width>
-          <height>17</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>LabelText</string>
-        </property>
-       </widget>
       </widget>
      </widget>
     </item>
