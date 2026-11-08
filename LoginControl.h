@@ -10,7 +10,7 @@ public:
     LoginControl();
     ~LoginControl();
 
-    Account* login(const QString &username);
+    Account* login(const QString &login);
 
 private:
     std::vector<Account*> accounts;

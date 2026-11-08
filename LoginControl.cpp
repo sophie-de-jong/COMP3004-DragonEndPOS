@@ -33,10 +33,10 @@ LoginControl::~LoginControl()
     accounts.clear();
 }
 
-Account* LoginControl::login(const QString &username)
+Account* LoginControl::login(const QString &login)
 {
     for (Account* account : accounts) {
-        if (account->getUsername() == username)
+        if (account->getUsername() == login || account->getName() == login)
             return account;
     }
     return nullptr;

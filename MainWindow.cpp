@@ -22,7 +22,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     ui->loginButton->setFocus();
-    connect(ui->usernameEdit, &QLineEdit::returnPressed, this, &MainWindow::enter_pressed);
+    connect(ui->loginEdit, &QLineEdit::returnPressed, this, &MainWindow::enter_pressed);
 }
 
 MainWindow::~MainWindow()
@@ -35,15 +35,15 @@ void MainWindow::on_loginButton_clicked() {
 }
 
 void MainWindow::enter_pressed() {
-    QString username = ui->usernameEdit->text().trimmed();
-    if (!username.isEmpty()) {
-        qDebug() << "Username:" << username;
-        ui->usernameEdit->clear();
+    QString login = ui->loginEdit->text().trimmed();
+    if (!login.isEmpty()) {
+        qDebug() << "Username:" << login;
+        ui->loginEdit->clear();
 
         LoginControl control;
-        Account* account = control.login(username);
+        Account* account = control.login(login);
         if (!account) {
-            QMessageBox::information(this, "Invalid username", "'" + username + "' is not a valid username");
+            QMessageBox::information(this, "Invalid login details", "'" + login+ "' is not a valid login");
             return;
         }
 

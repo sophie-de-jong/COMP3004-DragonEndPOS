@@ -56,12 +56,12 @@
            </widget>
           </item>
           <item>
-           <widget class="QLineEdit" name="usernameEdit">
+           <widget class="QLineEdit" name="loginEdit">
             <property name="alignment">
              <set>Qt::AlignCenter</set>
             </property>
             <property name="placeholderText">
-             <string>Username</string>
+             <string>Name/Username</string>
             </property>
             <property name="clearButtonEnabled">
              <bool>false</bool>
