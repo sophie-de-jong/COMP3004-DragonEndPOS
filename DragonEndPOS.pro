@@ -9,14 +9,46 @@ CONFIG += c++11
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    main.cpp \
-    mainwindow.cpp
+    Account.cpp \
+    AdminAccount.cpp \
+    AdminPage.cpp \
+    CashierAccount.cpp \
+    CashierPage.cpp \
+    CustomerAccount.cpp \
+    CustomerPage.cpp \
+    KitchenStaffAccount.cpp \
+    KitchenStaffPage.cpp \
+    LoginControl.cpp \
+    MainWindow.cpp \
+    ManagerAccount.cpp \
+    ManagerPage.cpp \
+    Page.cpp \
+    main.cpp
 
 HEADERS += \
-    mainwindow.h
+    Account.h \
+    AdminAccount.h \
+    AdminPage.h \
+    CashierAccount.h \
+    CashierPage.h \
+    CustomerAccount.h \
+    CustomerPage.h \
+    KitchenStaffAccount.h \
+    KitchenStaffPage.h \
+    LoginControl.h \
+    MainWindow.h \
+    ManagerAccount.h \
+    ManagerPage.h \
+    Page.h
 
 FORMS += \
-    mainwindow.ui
+    AdminPage.ui \
+    CashierPage.ui \
+    CustomerPage.ui \
+    KitchenStaffPage.ui \
+    MainWindow.ui \
+    ManagerPage.ui \
+    Page.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
