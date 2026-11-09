@@ -1,16 +1,100 @@
 #include "CustomerAccount.h"
 
-CustomerAccount::CustomerAccount(const QString &name, const QString &username, const QString& email, int loyaltyPointsNumber)
-    : Account(name, username), loyaltyPointsNumber(loyaltyPointsNumber), email(email)
+CustomerAccount::CustomerAccount(const QString& name,
+                                 const QString& username,
+                                 const QString& email,
+                                 const QString& homeAddress,
+                                 int loyaltyPointsNumber,
+                                 int loyaltyPointsBalance,
+                                 double accountCreditBalance)
+    : Account(name, username),
+      email(email),
+      homeAddress(homeAddress),
+      loyaltyPointsNumber(loyaltyPointsNumber),
+      loyaltyPointsBalance(loyaltyPointsBalance),
+      accountCreditBalance(accountCreditBalance),
+      currentOrder(nullptr)
 {
 }
 
-const QString& CustomerAccount::getEmail()
+const QString& CustomerAccount::getEmail() const
 {
     return email;
 }
 
-int CustomerAccount::getLoyaltyPointsNumber()
+const QString& CustomerAccount::getHomeAddress() const
+{
+    return homeAddress;
+}
+
+int CustomerAccount::getLoyaltyPointsNumber() const
 {
     return loyaltyPointsNumber;
+}
+
+int CustomerAccount::getLoyaltyPointsBalance() const
+{
+    return loyaltyPointsBalance;
+}
+
+double CustomerAccount::getAccountCreditBalance() const
+{
+    return accountCreditBalance;
+}
+
+void CustomerAccount::setEmail(const QString& email)
+{
+    this->email = email;
+}
+
+void CustomerAccount::setHomeAddress(const QString& homeAddress)
+{
+    this->homeAddress = homeAddress;
+}
+
+void CustomerAccount::addLoyaltyPoints(int points)
+{
+    if (points > 0)
+        loyaltyPointsBalance += points;
+}
+
+void CustomerAccount::deductLoyaltyPoints(int points)
+{
+    loyaltyPointsBalance -= points;
+    if (loyaltyPointsBalance < 0)
+        loyaltyPointsBalance = 0;
+}
+
+void CustomerAccount::addAccountCredit(double amount)
+{
+    if (amount > 0.0)
+        accountCreditBalance += amount;
+}
+
+void CustomerAccount::deductAccountCredit(double amount)
+{
+    accountCreditBalance -= amount;
+    if (accountCreditBalance < 0.0)
+        accountCreditBalance = 0.0;
+}
+
+Order* CustomerAccount::getCurrentOrder() const
+{
+    return currentOrder;
+}
+
+void CustomerAccount::setCurrentOrder(Order* order)
+{
+    currentOrder = order;
+}
+
+const QVector<Order*>& CustomerAccount::getOrderHistory() const
+{
+    return orderHistory;
+}
+
+void CustomerAccount::addOrderToHistory(Order* order)
+{
+    if (order)
+        orderHistory.append(order);
 }

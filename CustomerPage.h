@@ -3,6 +3,12 @@
 
 #include <Page.h>
 #include <CustomerAccount.h>
+#include <QVector>
+#include <QPair>
+
+class CafeMenu;
+class OrderControl;
+class MenuItem;
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class CustomerPage; }
@@ -13,11 +19,27 @@ class CustomerPage : public Page
     Q_OBJECT
 
 public:
-    CustomerPage(CustomerAccount* account, QWidget *parent = nullptr);
+    CustomerPage(CustomerAccount* account, CafeMenu* cafe, QWidget *parent = nullptr);
     ~CustomerPage();
 
+private slots:
+    void addSelectedItem();
+    void removeSelectedItem();
+    void updateTotals();
+    void placeOrder();
+    void refreshDashboard();
+    void updateContact();
+
 private:
+    void populateMenu();
+    void populateCartList();
+
     Ui::CustomerPage *customerUi;
+    CustomerAccount* customer;
+    CafeMenu* cafe;
+    OrderControl* orderControl;
+    QVector<QPair<MenuItem*, int>> cart;
 };
 
-#endif
+#endif // CUSTOMPAGE_H
+

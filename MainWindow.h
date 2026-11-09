@@ -3,6 +3,9 @@
 
 #include <QMainWindow>
 
+class CafeMenu;
+class LoginControl;
+
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
@@ -17,6 +20,8 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    LoginControl* loginControl;
+    CafeMenu* cafe;
 
 private slots:
     void on_loginButton_clicked();

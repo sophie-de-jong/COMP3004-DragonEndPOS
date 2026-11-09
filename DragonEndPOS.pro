@@ -12,16 +12,21 @@ SOURCES += \
     Account.cpp \
     AdminAccount.cpp \
     AdminPage.cpp \
+    CafeMenu.cpp \
     CashierAccount.cpp \
     CashierPage.cpp \
     CustomerAccount.cpp \
     CustomerPage.cpp \
+    Ingredient.cpp \
     KitchenStaffAccount.cpp \
     KitchenStaffPage.cpp \
     LoginControl.cpp \
     MainWindow.cpp \
     ManagerAccount.cpp \
     ManagerPage.cpp \
+    MenuItem.cpp \
+    Order.cpp \
+    OrderControl.cpp \
     Page.cpp \
     main.cpp
 
@@ -29,16 +34,21 @@ HEADERS += \
     Account.h \
     AdminAccount.h \
     AdminPage.h \
+    CafeMenu.h \
     CashierAccount.h \
     CashierPage.h \
     CustomerAccount.h \
     CustomerPage.h \
+    Ingredient.h \
     KitchenStaffAccount.h \
     KitchenStaffPage.h \
     LoginControl.h \
     MainWindow.h \
     ManagerAccount.h \
     ManagerPage.h \
+    MenuItem.h \
+    Order.h \
+    OrderControl.h \
     Page.h
 
 FORMS += \

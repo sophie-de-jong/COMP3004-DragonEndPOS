@@ -7,25 +7,316 @@
     <x>0</x>
     <y>0</y>
     <width>800</width>
-    <height>600</height>
+    <height>618</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Form</string>
   </property>
-  <widget class="QLabel" name="label">
-   <property name="geometry">
-    <rect>
-     <x>310</x>
-     <y>280</y>
-     <width>221</width>
-     <height>21</height>
-    </rect>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="leftMargin">
+    <number>10</number>
    </property>
-   <property name="text">
-    <string>Welcome to Customer dashboard</string>
+   <property name="topMargin">
+    <number>45</number>
    </property>
-  </widget>
+   <property name="rightMargin">
+    <number>10</number>
+   </property>
+   <property name="bottomMargin">
+    <number>10</number>
+   </property>
+   <item>
+    <widget class="QTabWidget" name="customerTabs">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="menuTab">
+      <attribute name="title">
+       <string>Order</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="menuTabLayout">
+       <item>
+        <widget class="QLabel" name="menuHintLabel">
+         <property name="text">
+          <string>Select an item, choose a quantity, then click Add to Order:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="addLayout">
+         <item>
+          <widget class="QComboBox" name="menuCombo"/>
+         </item>
+         <item>
+          <widget class="QSpinBox" name="quantitySpin"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="addButton">
+           <property name="text">
+            <string>Add to Order</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QListWidget" name="cartList"/>
+       </item>
+       <item>
+        <widget class="QLabel" name="cartHintLabel">
+         <property name="text">
+          <string>Your Order:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="removeButton">
+         <property name="text">
+          <string>Remove Selected Item</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QFormLayout" name="totalsLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="subtotalTitleLabel">
+           <property name="text">
+            <string>Subtotal:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="subtotalValueLabel">
+           <property name="text">
+            <string>$0.00</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="taxTitleLabel">
+           <property name="text">
+            <string>Tax (15%):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="taxValueLabel">
+           <property name="text">
+            <string>$0.00</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="finalTitleLabel">
+           <property name="text">
+            <string>Final Price (incl. tax):</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLabel" name="finalValueLabel">
+           <property name="text">
+            <string>$0.00</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="pointsAvailableLabel">
+           <property name="text">
+            <string>Loyalty Points:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QSpinBox" name="pointsSpin"/>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="creditAvailableLabel">
+           <property name="text">
+            <string>Account Credit:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QDoubleSpinBox" name="creditSpin"/>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="amountTitleLabel">
+           <property name="text">
+            <string>Amount to be Paid:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QLabel" name="amountValueLabel">
+           <property name="text">
+            <string>$0.00</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPushButton" name="placeOrderButton">
+         <property name="text">
+          <string>Place Order</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="dashboardTab">
+      <attribute name="title">
+       <string>Dashboard</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="dashboardTabLayout">
+       <item>
+        <layout class="QFormLayout" name="accountForm">
+         <item row="0" column="0">
+          <widget class="QLabel" name="nameTitleLabel">
+           <property name="text">
+            <string>Name:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="nameValueLabel">
+           <property name="text">
+            <string>-</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="usernameTitleLabel">
+           <property name="text">
+            <string>Username:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="usernameValueLabel">
+           <property name="text">
+            <string>-</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="loyaltyNumberTitleLabel">
+           <property name="text">
+            <string>Loyalty Points Number:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLabel" name="loyaltyNumberValueLabel">
+           <property name="text">
+            <string>-</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="pointsBalanceTitleLabel">
+           <property name="text">
+            <string>Loyalty Points Balance:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QLabel" name="pointsBalanceValueLabel">
+           <property name="text">
+            <string>-</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="creditBalanceTitleLabel">
+           <property name="text">
+            <string>Account Credit:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QLabel" name="creditBalanceValueLabel">
+           <property name="text">
+            <string>-</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QLabel" name="emailTitleLabel">
+           <property name="text">
+            <string>Email:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QLineEdit" name="emailEdit"/>
+         </item>
+         <item row="6" column="0">
+          <widget class="QLabel" name="addressTitleLabel">
+           <property name="text">
+            <string>Home Address:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="1">
+          <widget class="QLineEdit" name="addressEdit"/>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QPushButton" name="updateContactButton">
+         <property name="text">
+          <string>Update Contact Information</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="currentOrderTitleLabel">
+         <property name="text">
+          <string>Current Order:</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="currentOrderText">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>100</height>
+          </size>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="historyTitleLabel">
+         <property name="text">
+          <string>Order History (last 5 orders):</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPlainTextEdit" name="historyText">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>150</height>
+          </size>
+         </property>
+         <property name="readOnly">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
  </widget>
  <resources/>
  <connections/>

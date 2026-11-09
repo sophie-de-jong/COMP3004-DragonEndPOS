@@ -12,6 +12,7 @@
 #include "AdminPage.h"
 #include "AdminAccount.h"
 #include "LoginControl.h"
+#include "CafeMenu.h"
 
 #include <QDebug>
 #include <QMessageBox>
@@ -19,6 +20,8 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
+    , loginControl(new LoginControl())
+    , cafe(new CafeMenu(loginControl->getAccounts()))
 {
     ui->setupUi(this);
     ui->loginButton->setFocus();
@@ -28,47 +31,52 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
+    delete cafe;
+    delete loginControl;
 }
 
-void MainWindow::on_loginButton_clicked() {
+void MainWindow::on_loginButton_clicked()
+{
     enter_pressed();
 }
 
-void MainWindow::enter_pressed() {
-    QString login = ui->loginEdit->text().trimmed();
-    if (!login.isEmpty()) {
-        qDebug() << "Username:" << login;
-        ui->loginEdit->clear();
+void MainWindow::enter_pressed()
+{
+    const QString login = ui->loginEdit->text().trimmed();
+    if (login.isEmpty())
+        return;
 
-        LoginControl control;
-        Account* account = control.login(login);
-        if (!account) {
-            QMessageBox::information(this, "Invalid login details", "'" + login+ "' is not a valid login");
-            return;
-        }
+    qDebug() << "Username:" << login;
+    ui->loginEdit->clear();
 
-        Page* page;
-        if (auto a = dynamic_cast<CustomerAccount*>(account)) {
-            page = new CustomerPage(a);
-        } else if (auto a = dynamic_cast<KitchenStaffAccount*>(account)) {
-            page = new KitchenStaffPage(a);
-        } else if (auto a = dynamic_cast<CashierAccount*>(account)) {
-            page = new CashierPage(a);
-        } else if (auto a = dynamic_cast<ManagerAccount*>(account)) {
-            page = new ManagerPage(a);
-        } else if (auto a = dynamic_cast<AdminAccount*>(account)) {
-            page = new AdminPage(a);
-        } else {
-            page = new Page(account);
-        }
-
-        ui->stackedWidget->addWidget(page);
-        ui->stackedWidget->setCurrentWidget(page);
-        connect(page,
-                &Page::logoutRequested,
-                this,
-                [this]() {
-                    ui->stackedWidget->setCurrentIndex(0);
-                });
+    Account* account = loginControl->login(login);
+    if (!account) {
+        QMessageBox::information(this, "Invalid login details", "'" + login + "' is not a valid login");
+        return;
     }
+
+    Page* page;
+    if (auto a = dynamic_cast<CustomerAccount*>(account)) {
+        page = new CustomerPage(a, cafe);
+    } else if (auto a = dynamic_cast<KitchenStaffAccount*>(account)) {
+        page = new KitchenStaffPage(a);
+    } else if (auto a = dynamic_cast<CashierAccount*>(account)) {
+        page = new CashierPage(a);
+    } else if (auto a = dynamic_cast<ManagerAccount*>(account)) {
+        page = new ManagerPage(a);
+    } else if (auto a = dynamic_cast<AdminAccount*>(account)) {
+        page = new AdminPage(a);
+    } else {
+        page = new Page(account);
+    }
+
+    ui->stackedWidget->addWidget(page);
+    ui->stackedWidget->setCurrentWidget(page);
+
+    connect(page, &Page::logoutRequested, this, [this, page]() {
+        ui->stackedWidget->removeWidget(page);
+        page->deleteLater();
+        ui->stackedWidget->setCurrentIndex(0);
+    });
 }
+
