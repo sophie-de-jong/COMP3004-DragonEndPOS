@@ -2,7 +2,7 @@
 #define LOGINCONTROL_H
 
 #include <Account.h>
-#include <vector>
+#include <QVector>
 
 class LoginControl
 {
@@ -12,8 +12,10 @@ public:
 
     Account* login(const QString &login);
 
+    const QVector<Account*>& getAccounts() const;
+
 private:
-    std::vector<Account*> accounts;
+    QVector<Account*> accounts;
 };
 
 #endif // LOGINCONTROL_H
