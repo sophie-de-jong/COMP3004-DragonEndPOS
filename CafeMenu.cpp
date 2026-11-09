@@ -9,6 +9,7 @@
 
 CafeMenu::CafeMenu(const QVector<Account*>& accounts)
     : accounts(accounts),
+      orderQueue(new OrderQueue()),
       nextOrderNumber(1001)
 {
     buildMenu();
@@ -208,10 +209,12 @@ Ingredient* CafeMenu::findOrCreateIngredient(const QString& name)
     if (Ingredient* existing = findIngredient(name))
         return existing;
 
-    Ingredient* ingredient = new Ingredient(name);
+    //note: 100 is just a placeholder starting stock for D1
+    Ingredient* ingredient = new Ingredient(name, 100);
     ingredients.append(ingredient);
     return ingredient;
 }
+
 
 const QVector<Ingredient*>& CafeMenu::getIngredients() const
 {
@@ -297,10 +300,11 @@ MenuItem* CafeMenu::findMenuItem(const QString& name) const
     return nullptr;
 }
 
-QQueue<Order*>& CafeMenu::getKitchenQueue()
+OrderQueue* CafeMenu::getOrderQueue() const
 {
-    return kitchenQueue;
+    return orderQueue;
 }
+
 
 Order* CafeMenu::createOrder(CustomerAccount* customer,
                              Order::Type type,

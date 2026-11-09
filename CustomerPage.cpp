@@ -2,30 +2,36 @@
 #include "ui_CustomerPage.h"
 
 #include "CafeMenu.h"
-#include "OrderControl.h"
+#include "CustomerAccount.h"
 #include "Order.h"
 #include "MenuItem.h"
+
+// Include the Controls
+#include "PlaceOnlineOrderControl.h"
+#include "ViewCafeMenuControl.h"
+#include "ViewCustomerOnlineDashboardControl.h"
 
 #include <QMessageBox>
 #include <QSignalBlocker>
 #include <QStringList>
-#include <algorithm>
 
 CustomerPage::CustomerPage(CustomerAccount* account, CafeMenu* cafe, QWidget *parent)
     : Page(account, parent),
       customerUi(new Ui::CustomerPage),
-      customer(account),
-      cafe(cafe),
-      orderControl(new OrderControl(cafe))
+      menuControl(new ViewCafeMenuControl(cafe)),
+      dashboardControl(new ViewCustomerOnlineDashboardControl(account)),
+      orderControl(new PlaceOnlineOrderControl(cafe))
 {
     customerUi->setupUi(this);
 
+    // Configure basic widget ranges (UI-specific setup)
     customerUi->quantitySpin->setRange(1, 20);
     customerUi->quantitySpin->setValue(1);
     customerUi->pointsSpin->setRange(0, 0);
     customerUi->creditSpin->setDecimals(2);
     customerUi->creditSpin->setRange(0.0, 0.0);
 
+    // Connect UI signals to Boundary slots
     connect(customerUi->addButton, &QPushButton::clicked,
             this, &CustomerPage::addSelectedItem);
     connect(customerUi->removeButton, &QPushButton::clicked,
@@ -45,6 +51,7 @@ CustomerPage::CustomerPage(CustomerAccount* account, CafeMenu* cafe, QWidget *pa
     connect(customerUi->customerTabs, &QTabWidget::currentChanged,
             this, &CustomerPage::refreshDashboard);
 
+    // Initial population
     populateMenu();
     populateCartList();
     updateTotals();
@@ -54,6 +61,8 @@ CustomerPage::CustomerPage(CustomerAccount* account, CafeMenu* cafe, QWidget *pa
 CustomerPage::~CustomerPage()
 {
     delete orderControl;
+    delete dashboardControl;
+    delete menuControl;
     delete customerUi;
 }
 
@@ -61,10 +70,21 @@ void CustomerPage::populateMenu()
 {
     customerUi->menuCombo->clear();
 
-    const QVector<MenuItem*>& items = cafe->getMenuItems();
+    // Ask the Control for the menu items
+    const QVector<MenuItem*>& items = menuControl->getMenuItems();
+
+    if (items.isEmpty()) {
+        customerUi->menuCombo->addItem("(menu is empty — check CafeMenu::buildMenu)");
+        customerUi->menuCombo->setEnabled(false);
+        customerUi->addButton->setEnabled(false);
+        return;
+    }
+
+    customerUi->menuCombo->setEnabled(true);
+    customerUi->addButton->setEnabled(true);
+
     for (int i = 0; i < items.size(); ++i) {
         MenuItem* item = items[i];
-
         QString category;
         switch (item->getCategory()) {
         case MenuItem::Sandwich:     category = "Sandwich";      break;
@@ -83,14 +103,19 @@ void CustomerPage::populateMenu()
 
 void CustomerPage::addSelectedItem()
 {
-    const int index = customerUi->menuCombo->currentIndex();
-    if (index < 0) {
-        QMessageBox::information(this, "No Item Selected",
-                                 "Please choose a menu item first.");
+    const QVector<MenuItem*>& items = menuControl->getMenuItems();
+    if (items.isEmpty()) {
+        QMessageBox::warning(this, "Menu Unavailable", "The cafe menu is empty.");
         return;
     }
 
-    MenuItem* item = cafe->getMenuItems()[index];
+    const int index = customerUi->menuCombo->currentIndex();
+    if (index < 0 || index >= items.size()) {
+        QMessageBox::information(this, "No Item Selected", "Please choose a menu item first.");
+        return;
+    }
+
+    MenuItem* item = items[index];
     const int quantity = customerUi->quantitySpin->value();
 
     bool found = false;
@@ -101,8 +126,9 @@ void CustomerPage::addSelectedItem()
             break;
         }
     }
-    if (!found)
+    if (!found) {
         cart.append(qMakePair(item, quantity));
+    }
 
     populateCartList();
     updateTotals();
@@ -112,8 +138,7 @@ void CustomerPage::removeSelectedItem()
 {
     const int row = customerUi->cartList->currentRow();
     if (row < 0 || row >= cart.size()) {
-        QMessageBox::information(this, "Nothing Selected",
-                                 "Click an item in your order to select it, then Remove.");
+        QMessageBox::information(this, "Nothing Selected", "Click an item in your order to select it, then Remove.");
         return;
     }
 
@@ -136,76 +161,63 @@ void CustomerPage::populateCartList()
 
 void CustomerPage::updateTotals()
 {
+    // 1. Gather inputs from UI
     double subtotal = 0.0;
-    for (const auto& entry : cart)
+    for (const auto& entry : cart) {
         subtotal += entry.first->getPrice() * entry.second;
-
-    const double tax = subtotal * Order::TaxRate;
-    const double finalPrice = subtotal + tax;
-
-    const int availablePoints = customer->getLoyaltyPointsBalance();
-    const int maxPoints = Order::maxRedeemablePoints(subtotal, availablePoints);
-    const double availableCredit = customer->getAccountCreditBalance();
-
-    {
-        QSignalBlocker blockPoints(customerUi->pointsSpin);
-        QSignalBlocker blockCredit(customerUi->creditSpin);
-
-        customerUi->pointsSpin->setMaximum(qMax(0, maxPoints));
-        if (customerUi->pointsSpin->value() > maxPoints)
-            customerUi->pointsSpin->setValue(maxPoints);
-
-        double maxCredit = qMin(availableCredit,
-                                finalPrice - customerUi->pointsSpin->value());
-        if (maxCredit < 0.0)
-            maxCredit = 0.0;
-
-        customerUi->creditSpin->setMaximum(maxCredit);
-        if (customerUi->creditSpin->value() > maxCredit)
-            customerUi->creditSpin->setValue(maxCredit);
     }
 
-    const int pointsUsed = customerUi->pointsSpin->value();
-    const double creditUsed = customerUi->creditSpin->value();
-    double amountToPay = finalPrice - pointsUsed - creditUsed;
-    if (amountToPay < 0.0)
-        amountToPay = 0.0;
+    CustomerAccount* customer = dashboardControl->getCustomer();
+    int requestedPoints = customerUi->pointsSpin->value();
+    double requestedCredit = customerUi->creditSpin->value();
 
-    customerUi->subtotalValueLabel->setText(QString("$%1").arg(subtotal, 0, 'f', 2));
-    customerUi->taxValueLabel->setText(QString("$%1").arg(tax, 0, 'f', 2));
-    customerUi->finalValueLabel->setText(QString("$%1").arg(finalPrice, 0, 'f', 2));
-    customerUi->amountValueLabel->setText(QString("$%1").arg(amountToPay, 0, 'f', 2));
+    // 2. Ask the Control to do the math and apply business rules
+    auto summary = orderControl->calculateSummary(
+        subtotal,
+        customer->getLoyaltyPointsBalance(),
+        customer->getAccountCreditBalance(),
+        requestedPoints,
+        requestedCredit
+    );
+
+    // 3. Update UI based on the Control's response
+    QSignalBlocker blockPoints(customerUi->pointsSpin);
+    QSignalBlocker blockCredit(customerUi->creditSpin);
+
+    customerUi->pointsSpin->setMaximum(qMax(0, summary.maxPointsAllowed));
+    customerUi->creditSpin->setMaximum(summary.maxCreditAllowed);
+
+    customerUi->subtotalValueLabel->setText(QString("$%1").arg(summary.subtotal, 0, 'f', 2));
+    customerUi->taxValueLabel->setText(QString("$%1").arg(summary.tax, 0, 'f', 2));
+    customerUi->finalValueLabel->setText(QString("$%1").arg(summary.finalPrice, 0, 'f', 2));
+    customerUi->amountValueLabel->setText(QString("$%1").arg(summary.amountToPay, 0, 'f', 2));
 
     customerUi->pointsAvailableLabel->setText(
-        QString("Loyalty Points (available: %1):").arg(availablePoints));
+        QString("Loyalty Points (available: %1):").arg(customer->getLoyaltyPointsBalance()));
     customerUi->creditAvailableLabel->setText(
-        QString("Account Credit (available: $%1):").arg(availableCredit, 0, 'f', 2));
+        QString("Account Credit (available: $%1):").arg(customer->getAccountCreditBalance(), 0, 'f', 2));
 }
 
 void CustomerPage::placeOrder()
 {
     if (cart.isEmpty()) {
-        QMessageBox::information(this, "Empty Order",
-                                 "Add at least one item before placing an order.");
+        QMessageBox::information(this, "Empty Order", "Add at least one item before placing an order.");
         return;
     }
 
-    if (customer->getCurrentOrder()) {
-        QMessageBox::information(this, "Order Already In Progress",
-                                 "Only one order can be placed at a time");
-        return;
-    }
+    // 1. Gather inputs
+    CustomerAccount* customer = dashboardControl->getCustomer();
+    int pointsUsed = customerUi->pointsSpin->value();
+    double creditUsed = customerUi->creditSpin->value();
 
-    const int pointsUsed = customerUi->pointsSpin->value();
-    const double creditUsed = customerUi->creditSpin->value();
-
-    const QString error = orderControl->placeOrder(customer, cart,
-                                                   pointsUsed, creditUsed);
+    // 2. Ask the Control to place the order
+    const QString error = orderControl->placeOrder(customer, cart, pointsUsed, creditUsed);
     if (!error.isEmpty()) {
         QMessageBox::warning(this, "Unable to Place Order", error);
         return;
     }
 
+    // 3. Update UI on success
     Order* order = customer->getCurrentOrder();
     QMessageBox::information(
         this, "Order Placed",
@@ -222,18 +234,19 @@ void CustomerPage::placeOrder()
 
 void CustomerPage::refreshDashboard()
 {
+    CustomerAccount* customer = dashboardControl->getCustomer();
+
+    // Update Account Info
     customerUi->nameValueLabel->setText(customer->getName());
     customerUi->usernameValueLabel->setText(customer->getUsername());
-    customerUi->loyaltyNumberValueLabel->setText(
-        QString::number(customer->getLoyaltyPointsNumber()));
-    customerUi->pointsBalanceValueLabel->setText(
-        QString("%1 pts").arg(customer->getLoyaltyPointsBalance()));
-    customerUi->creditBalanceValueLabel->setText(
-        QString("$%1").arg(customer->getAccountCreditBalance(), 0, 'f', 2));
+    customerUi->loyaltyNumberValueLabel->setText(QString::number(customer->getLoyaltyPointsNumber()));
+    customerUi->pointsBalanceValueLabel->setText(QString("%1 pts").arg(customer->getLoyaltyPointsBalance()));
+    customerUi->creditBalanceValueLabel->setText(QString("$%1").arg(customer->getAccountCreditBalance(), 0, 'f', 2));
     customerUi->emailEdit->setText(customer->getEmail());
     customerUi->addressEdit->setText(customer->getHomeAddress());
 
-    Order* current = customer->getCurrentOrder();
+    // Update Current Order
+    Order* current = dashboardControl->getCurrentOrder();
     if (!current) {
         customerUi->currentOrderText->setPlainText("You do not have a current order.");
     } else {
@@ -242,8 +255,7 @@ void CustomerPage::refreshDashboard()
                      .arg(current->getOrderNumber())
                      .arg(current->getStatusText())
                      .arg(current->getTypeText());
-        lines << QString("Placed: %1")
-                     .arg(current->getPlacedAt().toString("yyyy-MM-dd:HH:mm"));
+        lines << QString("Placed: %1").arg(current->getPlacedAt().toString("yyyy-MM-dd:HH:mm"));
         lines << "Items:";
         for (const Order::OrderItem& item : current->getItems())
             lines << QString("  %1 x %2").arg(item.quantity).arg(item.menuItem->getName());
@@ -252,24 +264,21 @@ void CustomerPage::refreshDashboard()
         lines << QString("Tax (15%): $%1").arg(current->getTax(), 0, 'f', 2);
         lines << QString("Final Price: $%1").arg(current->getFinalPrice(), 0, 'f', 2);
         lines << QString("Loyalty Points Used: %1").arg(current->getLoyaltyPointsUsed());
-        lines << QString("Account Credit Used: $%1")
-                     .arg(current->getAccountCreditUsed(), 0, 'f', 2);
-        lines << QString("Amount Charged: $%1")
-                     .arg(current->getAmountCharged(), 0, 'f', 2);
-        lines << QString("Loyalty Points Earned: %1 (credited when order is completed)")
-                     .arg(current->getLoyaltyPointsEarned());
+        lines << QString("Account Credit Used: $%1").arg(current->getAccountCreditUsed(), 0, 'f', 2);
+        lines << QString("Amount Charged: $%1").arg(current->getAmountCharged(), 0, 'f', 2);
+        lines << QString("Loyalty Points Earned: %1 (credited when order is completed)").arg(current->getLoyaltyPointsEarned());
 
         customerUi->currentOrderText->setPlainText(lines.join("\n"));
     }
 
-    QVector<Order*> history = customer->getOrderHistory();
-    std::sort(history.begin(), history.end(),
-              [](Order* a, Order* b) { return a->getPlacedAt() > b->getPlacedAt(); });
-
+    // Update Order History (last 5)
+    QVector<Order*> history = dashboardControl->getOrderHistory();
     const int count = qMin(5, history.size());
     QStringList historyLines;
-    if (count == 0)
+
+    if (count == 0) {
         historyLines << "(No completed or cancelled orders yet.)";
+    }
 
     for (int i = 0; i < count; ++i) {
         Order* order = history[i];
@@ -286,32 +295,23 @@ void CustomerPage::refreshDashboard()
                             .arg(order->getLoyaltyPointsEarned());
         historyLines << "";
     }
-
     customerUi->historyText->setPlainText(historyLines.join("\n"));
 }
 
 void CustomerPage::updateContact()
 {
-    const QString email = customerUi->emailEdit->text().trimmed();
-    const QString address = customerUi->addressEdit->text().trimmed();
+    // 1. Gather inputs
+    QString email = customerUi->emailEdit->text().trimmed();
+    QString address = customerUi->addressEdit->text().trimmed();
 
-    if (email.isEmpty() || !email.contains('@')) {
-        QMessageBox::warning(this, "Invalid Email",
-                             "Please enter a valid email address.");
+    // 2. Ask the Control to validate and update
+    const QString error = dashboardControl->updateContactInfo(email, address);
+    if (!error.isEmpty()) {
+        QMessageBox::warning(this, "Invalid Information", error);
         return;
     }
 
-    if (address.isEmpty()) {
-        QMessageBox::warning(this, "Invalid Address",
-                             "Please enter your home address.");
-        return;
-    }
-
-    customer->setEmail(email);
-    customer->setHomeAddress(address);
-
-    QMessageBox::information(this, "Contact Information Updated",
-                             "Your email address and home address have been updated.");
+    // 3. Update UI on success
+    QMessageBox::information(this, "Contact Information Updated", "Your email address and home address have been updated.");
     refreshDashboard();
 }
-

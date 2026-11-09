@@ -26,8 +26,11 @@ SOURCES += \
     ManagerPage.cpp \
     MenuItem.cpp \
     Order.cpp \
-    OrderControl.cpp \
+    OrderQueue.cpp \
     Page.cpp \
+    PlaceOnlineOrderControl.cpp \
+    ViewCafeMenuControl.cpp \
+    ViewCustomerOnlineDashboardControl.cpp \
     main.cpp
 
 HEADERS += \
@@ -48,8 +51,11 @@ HEADERS += \
     ManagerPage.h \
     MenuItem.h \
     Order.h \
-    OrderControl.h \
-    Page.h
+    OrderQueue.h \
+    Page.h \
+    PlaceOnlineOrderControl.h \
+    ViewCafeMenuControl.h \
+    ViewCustomerOnlineDashboardControl.h
 
 FORMS += \
     AdminPage.ui \

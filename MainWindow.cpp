@@ -17,11 +17,11 @@
 #include <QDebug>
 #include <QMessageBox>
 
-MainWindow::MainWindow(QWidget *parent)
+MainWindow::MainWindow(LoginControl* loginControl, CafeMenu* cafe, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    , loginControl(new LoginControl())
-    , cafe(new CafeMenu(loginControl->getAccounts()))
+    , loginControl(loginControl)
+    , cafe(cafe)
 {
     ui->setupUi(this);
     ui->loginButton->setFocus();
@@ -31,8 +31,7 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-    delete cafe;
-    delete loginControl;
+    //main.cpp owns the loginControl and cafe
 }
 
 void MainWindow::on_loginButton_clicked()

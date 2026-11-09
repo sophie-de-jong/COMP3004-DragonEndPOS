@@ -2,13 +2,16 @@
 #define CUSTOMPAGE_H
 
 #include <Page.h>
-#include <CustomerAccount.h>
+#include "CustomerAccount.h"
 #include <QVector>
 #include <QPair>
 
-class CafeMenu;
-class OrderControl;
-class MenuItem;
+#include "CafeMenu.h"
+#include "PlaceOnlineOrderControl.h"
+#include "ViewCafeMenuControl.h"
+#include "ViewCustomerOnlineDashboardControl.h"
+#include "MenuItem.h"
+#include "PlaceOnlineOrderControl.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class CustomerPage; }
@@ -35,11 +38,12 @@ private:
     void populateCartList();
 
     Ui::CustomerPage *customerUi;
-    CustomerAccount* customer;
-    CafeMenu* cafe;
-    OrderControl* orderControl;
+
+    ViewCafeMenuControl* menuControl;
+    ViewCustomerOnlineDashboardControl* dashboardControl;
+    PlaceOnlineOrderControl* orderControl;
+
     QVector<QPair<MenuItem*, int>> cart;
 };
 
 #endif // CUSTOMPAGE_H
-

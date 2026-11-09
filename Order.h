@@ -7,8 +7,7 @@
 #include <QtGlobal>
 #include <cmath>
 #include "MenuItem.h"
-
-class CustomerAccount;
+#include "CustomerAccount.h"
 
 class Order
 {

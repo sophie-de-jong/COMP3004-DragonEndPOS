@@ -3,8 +3,7 @@
 
 #include <QString>
 #include <QVector>
-
-class Ingredient;
+#include "Ingredient.h"
 
 class MenuItem
 {

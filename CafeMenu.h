@@ -2,17 +2,16 @@
 #define CAFEMENU_H
 
 #include <QVector>
-#include <QQueue>
 #include <QString>
 #include <QPair>
 #include <QDateTime>
 
 #include "Order.h"
 #include "MenuItem.h"
-
-class Account;
-class CustomerAccount;
-class Ingredient;
+#include "OrderQueue.h"
+#include "Account.h"
+#include "CustomerAccount.h"
+#include "Ingredient.h"
 
 class CafeMenu
 {
@@ -26,7 +25,8 @@ public:
     const QVector<Ingredient*>& getIngredients() const;
     Ingredient* findIngredient(const QString& name) const;
 
-    QQueue<Order*>& getKitchenQueue();
+    // Replaces getKitchenQueue()
+    OrderQueue* getOrderQueue() const;
 
     Order* createOrder(CustomerAccount* customer,
                        Order::Type type,
@@ -48,11 +48,12 @@ private:
                            int pointsUsed,
                            double creditUsed);
 
-    QVector<Account*> accounts;         // borrowed
-    QVector<Ingredient*> ingredients;   // owned
-    QVector<MenuItem*> menuItems;       // owned
-    QVector<Order*> orders;             // owned
-    QQueue<Order*> kitchenQueue;
+    QVector<Account*> accounts;
+    QVector<Ingredient*> ingredients;
+    QVector<MenuItem*> menuItems;
+    QVector<Order*> orders;
+
+    OrderQueue* orderQueue;
     int nextOrderNumber;
 };
 
