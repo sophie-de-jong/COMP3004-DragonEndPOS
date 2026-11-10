@@ -88,6 +88,10 @@ void CustomerAccount::setCurrentOrder(Order* order)
     currentOrder = order;
 }
 
+void CustomerAccount::removeCurrentOrder(){
+    currentOrder = nullptr;
+}
+
 const QVector<Order*>& CustomerAccount::getOrderHistory() const
 {
     return orderHistory;

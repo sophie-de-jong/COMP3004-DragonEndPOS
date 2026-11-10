@@ -2,6 +2,7 @@
 #define ORDER_H
 
 #include <QString>
+#include <QStringList>
 #include <QVector>
 #include <QDateTime>
 #include <QtGlobal>
@@ -57,6 +58,7 @@ public:
     QString getStatusText() const;
     QString getTypeText() const;
     QString getItemsSummary() const;
+    QStringList getIngredientSummary() const;
 
     static int maxRedeemablePoints(double subtotal, int availablePoints);
     static int calculateEarnedPoints(double amountCharged, int pointsUsed);

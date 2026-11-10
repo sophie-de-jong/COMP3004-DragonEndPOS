@@ -35,6 +35,7 @@ public:
 private:
     void buildMenu();
     void buildOrderHistories();
+    void buildOrderCurrent();
 
     Ingredient* findOrCreateIngredient(const QString& name);
 

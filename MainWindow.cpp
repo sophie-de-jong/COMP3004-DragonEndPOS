@@ -58,7 +58,7 @@ void MainWindow::enter_pressed()
     if (auto a = dynamic_cast<CustomerAccount*>(account)) {
         page = new CustomerPage(a, cafe);
     } else if (auto a = dynamic_cast<KitchenStaffAccount*>(account)) {
-        page = new KitchenStaffPage(a);
+        page = new KitchenStaffPage(a, cafe);
     } else if (auto a = dynamic_cast<CashierAccount*>(account)) {
         page = new CashierPage(a);
     } else if (auto a = dynamic_cast<ManagerAccount*>(account)) {

@@ -16,6 +16,11 @@ Order* OrderQueue::dequeue()
     return queue.isEmpty() ? nullptr : queue.dequeue();
 }
 
+Order* OrderQueue::get(int index) const
+{
+    return queue.value(index, nullptr);
+}
+
 Order* OrderQueue::peek() const
 {
     return queue.isEmpty() ? nullptr : queue.head();
