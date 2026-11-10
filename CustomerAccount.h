@@ -34,6 +34,7 @@ public:
 
     Order* getCurrentOrder() const;
     void setCurrentOrder(Order* order);
+    void removeCurrentOrder();
 
     const QVector<Order*>& getOrderHistory() const;
     void addOrderToHistory(Order* order);

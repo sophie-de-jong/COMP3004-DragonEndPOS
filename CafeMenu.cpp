@@ -14,6 +14,7 @@ CafeMenu::CafeMenu(const QVector<Account*>& accounts)
 {
     buildMenu();
     buildOrderHistories();
+    buildOrderCurrent();
 }
 
 CafeMenu::~CafeMenu()
@@ -202,6 +203,22 @@ void CafeMenu::buildOrderHistories()
                         QDateTime(QDate(2026, 11, 9), QTime(10, 5)),
                         { {"Frost Newt Milk", 1}, {"Elvern Espresso", 1} }, 0, 0.00);
     }
+}
+
+void CafeMenu::buildOrderCurrent(){
+// ---------------- GOL NORT (gnort) ----------------
+//    CustomerAccount* gnort = findCustomer("gnort");
+//    if  (gnort) {
+
+//        Order* order = createOrder(gnort, Order::Online, QDateTime::currentDateTime());
+//        MenuItem* item = findMenuItem("Mystical Grass Sandwich");
+//        if (item)
+//            order->addItem(item, 3);
+//        gnort->setCurrentOrder(order);
+//        orderQueue->enqueue(order);
+//    }
+// Instead of manually adding info and switching users, we use this function to build current orders to the queue.
+    return;
 }
 
 Ingredient* CafeMenu::findOrCreateIngredient(const QString& name)

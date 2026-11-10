@@ -146,6 +146,23 @@ QString Order::getItemsSummary() const
     return parts.join(", ");
 }
 
+QStringList Order::getIngredientSummary() const{
+
+    QStringList lines;
+    lines << QString("Order #%1  |  %2  |  %3")
+                 .arg(getOrderNumber())
+                 .arg(getPlacedAt().toString("yyyy-MM-dd HH:mm"))
+                 .arg(getStatusText());
+    for (const OrderItem& item : items){
+        lines << QString("\n%1 x %2").arg(item.quantity).arg(item.menuItem->getName());
+        for (const MenuItem::RecipeEntry recipe: item.menuItem->getRecipe()){
+            lines << QString("      - %1: %2").arg(recipe.ingredient->getName()).arg(recipe.quantity);
+
+        }
+    }
+    return lines;
+}
+
 int Order::maxRedeemablePoints(double subtotal, int availablePoints)
 {
     const int byRule = static_cast<int>(std::floor(subtotal * MaxLoyaltyCoverage + 1e-9));

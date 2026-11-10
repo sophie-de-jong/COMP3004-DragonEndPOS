@@ -15,12 +15,17 @@ public:
 
     Order* dequeue();
 
+    Order* get(int index) const;
+
     Order* peek() const;
 
     bool isEmpty() const;
     int size() const;
 
     void remove(Order* order);
+
+    QQueue<Order*>::const_iterator begin() const { return queue.constBegin();}
+    QQueue<Order*>::const_iterator end() const { return queue.constEnd();}
 
 private:
     QQueue<Order*> queue;
