@@ -5,7 +5,7 @@
 KitchenStaffPanel::KitchenStaffPanel(KitchenStaffAccount* account, StorageManager* storage, QWidget *parent)
     : Panel(account, parent),
       kitchenStaffUi(new Ui::KitchenStaffPanel),
-      storage(storage)
+      viewOrderQueueControl(new ViewOrderQueueControl(storage))
 {
     kitchenStaffUi->setupUi(this);
 
@@ -20,38 +20,33 @@ KitchenStaffPanel::KitchenStaffPanel(KitchenStaffAccount* account, StorageManage
 KitchenStaffPanel::~KitchenStaffPanel()
 {
     delete kitchenStaffUi;
+    delete viewOrderQueueControl;
 }
 
 void KitchenStaffPanel::viewOrderDetails(){
     const int row = kitchenStaffUi->orderQueueList->currentRow();
-    if (row < 0 || row >= storage->getOrderQueue().size()){
+    if (viewOrderQueueControl->boundsCheckOrderQueue(row)){
         populateOrderQueue();
         return;
     }
     populateOrderQueue();
-    Order* order = storage->getOrderQueue().get(row);
-    QMessageBox::information(this, "Order Details", order->getIngredientSummary().join("\n"));
+    QMessageBox::information(this, "Order Details", viewOrderQueueControl->getOrderSummary(row));
 }
 
 void KitchenStaffPanel::completeOrder(){
     const int row = kitchenStaffUi->orderQueueList->currentRow();
-    if (row < 0 || row >= storage->getOrderQueue().size()){
+    if (viewOrderQueueControl->boundsCheckOrderQueue(row)){
         QMessageBox::information(this, "No Order Selected", "Select an order, then press Complete Order.");
         return;
     }
-    Order* order = storage->getOrderQueue().get(row);
-    order->setStatus(Order::Status::Completed);
-    order->getCustomer()->addOrderToHistory(order);
-    order->getCustomer()->removeCurrentOrder();
-    storage->getOrderQueue().remove(order);
-
+    viewOrderQueueControl->completeOrder(row);
     populateOrderQueue();
 
 }
 
 void KitchenStaffPanel::populateOrderQueue(){
     kitchenStaffUi->orderQueueList->clear();
-    for (const auto& order : storage->getOrderQueue()) {
+    for (const auto& order : viewOrderQueueControl->getOrderQueue()) {
         QStringList lines;
         lines << QString("Order #%1  |  %2  |  %3")
                      .arg(order->getOrderNumber())

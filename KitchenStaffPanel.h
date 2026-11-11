@@ -5,6 +5,7 @@
 
 #include "Panel.h"
 #include "KitchenStaffAccount.h"
+#include "ViewOrderQueueControl.h"
 #include "StorageManager.h"
 
 
@@ -28,7 +29,7 @@ private:
     void populateOrderQueue();
 
     Ui::KitchenStaffPanel *kitchenStaffUi;
-    StorageManager* storage;
+    ViewOrderQueueControl* viewOrderQueueControl;
 };
 
 #endif // KITCHENSTAFFPANEL_H

@@ -42,6 +42,11 @@ double CustomerAccount::getAccountCreditBalance() const
     return accountCreditBalance;
 }
 
+double CustomerAccount::getAccountCreditFloorBalance() const
+{
+    return qFloor(accountCreditBalance * 100 + 1e-9)/100.0;
+}
+
 void CustomerAccount::setEmail(const QString& email)
 {
     this->email = email;

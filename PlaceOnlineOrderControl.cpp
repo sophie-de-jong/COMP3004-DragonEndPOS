@@ -4,6 +4,7 @@
 #include "Order.h"
 #include <QDateTime>
 #include <cmath>
+#include <QDebug>
 
 PlaceOnlineOrderControl::PlaceOnlineOrderControl(StorageManager* storage)
     : storage(storage), cart()
@@ -27,7 +28,6 @@ PlaceOnlineOrderControl::OrderSummary PlaceOnlineOrderControl::calculateSummary(
     summary.maxCreditAllowed = qMin(availableCredit, remainingAfterPoints);
 
     double usableCredit = qBound(0.0, requestedCredit, summary.maxCreditAllowed);
-
     summary.amountToPay = summary.finalPrice - usablePoints - usableCredit;
     if (summary.amountToPay < 0.0) summary.amountToPay = 0.0;
 

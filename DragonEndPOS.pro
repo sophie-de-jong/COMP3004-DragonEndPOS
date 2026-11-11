@@ -33,6 +33,7 @@ SOURCES += \
     StorageManager.cpp \
     ViewCafeMenuControl.cpp \
     ViewCustomerOnlineDashboardControl.cpp \
+    ViewOrderQueueControl.cpp \
     main.cpp
 
 HEADERS += \
@@ -59,7 +60,8 @@ HEADERS += \
     PlaceOnlineOrderControl.h \
     StorageManager.h \
     ViewCafeMenuControl.h \
-    ViewCustomerOnlineDashboardControl.h
+    ViewCustomerOnlineDashboardControl.h \
+    ViewOrderQueueControl.h
 
 FORMS += \
     AdminPanel.ui \
