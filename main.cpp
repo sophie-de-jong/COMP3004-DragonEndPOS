@@ -1,17 +1,12 @@
 #include "MainWindow.h"
-#include "LoginControl.h"
-#include "CafeMenu.h"
+#include "MainControl.h"
 #include <QApplication>
 
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-
-    LoginControl loginControl;
-    CafeMenu cafe(loginControl.getAccounts());
-
-    //injects into the Boundary
-    MainWindow w(&loginControl, &cafe);
+    MainControl main;
+    MainWindow w(main);
     w.show();
 
     return a.exec();

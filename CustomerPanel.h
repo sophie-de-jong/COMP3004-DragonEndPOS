@@ -1,7 +1,7 @@
 #ifndef CUSTOMPAGE_H
 #define CUSTOMPAGE_H
 
-#include <Page.h>
+#include <Panel.h>
 #include "CustomerAccount.h"
 #include <QVector>
 #include <QPair>
@@ -14,16 +14,16 @@
 #include "PlaceOnlineOrderControl.h"
 
 QT_BEGIN_NAMESPACE
-namespace Ui { class CustomerPage; }
+namespace Ui { class CustomerPanel; }
 QT_END_NAMESPACE
 
-class CustomerPage : public Page
+class CustomerPanel : public Panel
 {
     Q_OBJECT
 
 public:
-    CustomerPage(CustomerAccount* account, CafeMenu* cafe, QWidget *parent = nullptr);
-    ~CustomerPage();
+    CustomerPanel(CustomerAccount* account, StorageManager* storage, QWidget *parent = nullptr);
+    ~CustomerPanel();
 
 private slots:
     void addSelectedItem();
@@ -37,13 +37,11 @@ private:
     void populateMenu();
     void populateCartList();
 
-    Ui::CustomerPage *customerUi;
+    Ui::CustomerPanel *customerUi;
 
     ViewCafeMenuControl* menuControl;
     ViewCustomerOnlineDashboardControl* dashboardControl;
     PlaceOnlineOrderControl* orderControl;
-
-    QVector<QPair<MenuItem*, int>> cart;
 };
 
 #endif // CUSTOMPAGE_H

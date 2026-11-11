@@ -2,8 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include "CafeMenu.h"
-#include "LoginControl.h"
+#include "MainControl.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -14,16 +13,12 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    // Inject dependencies
-    MainWindow(LoginControl* loginControl, CafeMenu* cafe, QWidget *parent = nullptr);
+    MainWindow(MainControl control, QWidget *parent = nullptr);
     ~MainWindow();
 
 private:
     Ui::MainWindow *ui;
-
-    // Boundary holds references, but does NOT own them (no delete in destructor)
-    LoginControl* loginControl;
-    CafeMenu* cafe;
+    MainControl control;
 
 private slots:
     void on_loginButton_clicked();

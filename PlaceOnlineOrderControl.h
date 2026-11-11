@@ -5,6 +5,7 @@
 #include <QVector>
 #include <QPair>
 #include "MenuItem.h"
+#include "StorageManager.h"
 
 class CafeMenu;
 class CustomerAccount;
@@ -12,7 +13,7 @@ class CustomerAccount;
 class PlaceOnlineOrderControl
 {
 public:
-    explicit PlaceOnlineOrderControl(CafeMenu* cafe);
+    explicit PlaceOnlineOrderControl(StorageManager* storage);
 
     //business logic for calculating the totals
     struct OrderSummary {
@@ -25,15 +26,15 @@ public:
     };
 
     OrderSummary calculateSummary(double subtotal, int availablePoints, double availableCredit, int requestedPoints, double requestedCredit);
-
-    //business logic for placing the order
-    QString placeOrder(CustomerAccount* customer,
-                       const QVector<QPair<MenuItem*, int>>& items,
-                       int pointsUsed,
-                       double creditUsed);
+    QString placeOrder(CustomerAccount* customer, int pointsUsed, double creditUsed);
+    const QVector<QPair<MenuItem*, int>>& getCart();
+    void addItem(MenuItem* item, int quantity);
+    void removeItem(int index);
+    void clearCart();
 
 private:
-    CafeMenu* cafe;
+    StorageManager* storage;
+    QVector<QPair<MenuItem*, int>> cart;
 };
 
 #endif // PLACEONLINEORDERCONTROL_H

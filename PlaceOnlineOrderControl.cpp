@@ -5,7 +5,10 @@
 #include <QDateTime>
 #include <cmath>
 
-PlaceOnlineOrderControl::PlaceOnlineOrderControl(CafeMenu* cafe) : cafe(cafe) {}
+PlaceOnlineOrderControl::PlaceOnlineOrderControl(StorageManager* storage)
+    : storage(storage), cart()
+{
+}
 
 PlaceOnlineOrderControl::OrderSummary PlaceOnlineOrderControl::calculateSummary(
     double subtotal, int availablePoints, double availableCredit, int requestedPoints, double requestedCredit)
@@ -31,17 +34,14 @@ PlaceOnlineOrderControl::OrderSummary PlaceOnlineOrderControl::calculateSummary(
     return summary;
 }
 
-QString PlaceOnlineOrderControl::placeOrder(CustomerAccount* customer,
-                                            const QVector<QPair<MenuItem*, int>>& items,
-                                            int pointsUsed,
-                                            double creditUsed)
+QString PlaceOnlineOrderControl::placeOrder(CustomerAccount* customer, int pointsUsed, double creditUsed)
 {
     if (!customer) return "No customer is logged in.";
     if (customer->getCurrentOrder()) return "Only one order can be placed at a time";
-    if (items.isEmpty()) return "Your order is empty.";
+    if (cart.isEmpty()) return "Your order is empty.";
 
     double subtotal = 0.0;
-    for (const auto& entry : items) {
+    for (const auto& entry : cart) {
         if (!entry.first || entry.second <= 0) return "The order contains an invalid item.";
         subtotal += entry.first->getPrice() * entry.second;
     }
@@ -52,15 +52,48 @@ QString PlaceOnlineOrderControl::placeOrder(CustomerAccount* customer,
     if (pointsUsed > summary.maxPointsAllowed) return "Invalid loyalty points amount.";
     if (creditUsed > summary.maxCreditAllowed + 1e-9) return "Invalid account credit amount.";
 
-    Order* order = cafe->createOrder(customer, Order::Online, QDateTime::currentDateTime());
-    for (const auto& entry : items) order->addItem(entry.first, entry.second);
+    Order* order = storage->getCafeMenu().createOrder(customer, Order::Online, QDateTime::currentDateTime());
+    for (const auto& entry : cart) order->addItem(entry.first, entry.second);
 
     order->applyPayment(pointsUsed, creditUsed);
 
     customer->deductLoyaltyPoints(pointsUsed);
     customer->deductAccountCredit(creditUsed);
     customer->setCurrentOrder(order);
-    cafe->getOrderQueue()->enqueue(order);
+    storage->getOrderQueue().enqueue(order);
 
     return QString();
+}
+
+const QVector<QPair<MenuItem*, int>>& PlaceOnlineOrderControl::getCart()
+{
+    return cart;
+}
+
+void PlaceOnlineOrderControl::addItem(MenuItem* item, int quantity)
+{
+    if (!item || quantity <= 0)
+        return;
+
+    for (auto& entry : cart) {
+        if (entry.first == item) {
+            entry.second += quantity;
+            return;
+        }
+    }
+
+    cart.append(qMakePair(item, quantity));
+}
+
+void PlaceOnlineOrderControl::removeItem(int index)
+{
+    if (index < 0 || index >= cart.size())
+        return;
+
+    cart.removeAt(index);
+}
+
+void PlaceOnlineOrderControl::clearCart()
+{
+    cart.clear();
 }

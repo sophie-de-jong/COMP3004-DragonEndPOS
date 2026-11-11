@@ -1,27 +1,25 @@
 #include "MainWindow.h"
 #include "ui_MainWindow.h"
-#include "Page.h"
-#include "CustomerPage.h"
+#include "Panel.h"
+#include "CustomerPanel.h"
 #include "CustomerAccount.h"
-#include "KitchenStaffPage.h"
+#include "KitchenStaffPanel.h"
 #include "KitchenStaffAccount.h"
-#include "CashierPage.h"
+#include "CashierPanel.h"
 #include "CashierAccount.h"
-#include "ManagerPage.h"
+#include "ManagerPanel.h"
 #include "ManagerAccount.h"
-#include "AdminPage.h"
+#include "AdminPanel.h"
 #include "AdminAccount.h"
 #include "LoginControl.h"
 #include "CafeMenu.h"
 
-#include <QDebug>
 #include <QMessageBox>
 
-MainWindow::MainWindow(LoginControl* loginControl, CafeMenu* cafe, QWidget *parent)
+MainWindow::MainWindow(MainControl control, QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
-    , loginControl(loginControl)
-    , cafe(cafe)
+    , control(control)
 {
     ui->setupUi(this);
     ui->loginButton->setFocus();
@@ -31,7 +29,6 @@ MainWindow::MainWindow(LoginControl* loginControl, CafeMenu* cafe, QWidget *pare
 MainWindow::~MainWindow()
 {
     delete ui;
-    //main.cpp owns the loginControl and cafe
 }
 
 void MainWindow::on_loginButton_clicked()
@@ -45,36 +42,37 @@ void MainWindow::enter_pressed()
     if (login.isEmpty())
         return;
 
-    qDebug() << "Username:" << login;
     ui->loginEdit->clear();
 
-    Account* account = loginControl->login(login);
+    LoginControl loginControl(control.getStorage());
+
+    Account* account = loginControl.login(login);
     if (!account) {
         QMessageBox::information(this, "Invalid login details", "'" + login + "' is not a valid login");
         return;
     }
 
-    Page* page;
+    Panel* panel;
     if (auto a = dynamic_cast<CustomerAccount*>(account)) {
-        page = new CustomerPage(a, cafe);
+        panel = new CustomerPanel(a, control.getStorage());
     } else if (auto a = dynamic_cast<KitchenStaffAccount*>(account)) {
-        page = new KitchenStaffPage(a, cafe);
+        panel = new KitchenStaffPanel(a, control.getStorage());
     } else if (auto a = dynamic_cast<CashierAccount*>(account)) {
-        page = new CashierPage(a);
+        panel = new CashierPanel(a);
     } else if (auto a = dynamic_cast<ManagerAccount*>(account)) {
-        page = new ManagerPage(a);
+        panel = new ManagerPanel(a);
     } else if (auto a = dynamic_cast<AdminAccount*>(account)) {
-        page = new AdminPage(a);
+        panel = new AdminPanel(a);
     } else {
-        page = new Page(account);
+        panel = new Panel(account);
     }
 
-    ui->stackedWidget->addWidget(page);
-    ui->stackedWidget->setCurrentWidget(page);
+    ui->stackedWidget->addWidget(panel);
+    ui->stackedWidget->setCurrentWidget(panel);
 
-    connect(page, &Page::logoutRequested, this, [this, page]() {
-        ui->stackedWidget->removeWidget(page);
-        page->deleteLater();
+    connect(panel, &Panel::logoutRequested, this, [this, panel]() {
+        ui->stackedWidget->removeWidget(panel);
+        panel->deleteLater();
         ui->stackedWidget->setCurrentIndex(0);
     });
 }

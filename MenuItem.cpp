@@ -3,7 +3,7 @@
 MenuItem::MenuItem(const QString& name,
                    Category category,
                    double price,
-                   const QVector<RecipeEntry>& recipe)
+                   const QVector<Ingredient>& recipe)
     : name(name),
       category(category),
       price(price),
@@ -26,7 +26,7 @@ double MenuItem::getPrice() const
     return price;
 }
 
-const QVector<MenuItem::RecipeEntry>& MenuItem::getRecipe() const
+const QVector<Ingredient>& MenuItem::getRecipe() const
 {
     return recipe;
 }

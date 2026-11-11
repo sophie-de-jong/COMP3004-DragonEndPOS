@@ -3,17 +3,17 @@
 
 #include <QVector>
 #include "MenuItem.h"
-#include "CafeMenu.h"
+#include "StorageManager.h"
 
 class ViewCafeMenuControl
 {
 public:
-    explicit ViewCafeMenuControl(CafeMenu* cafe);
+    explicit ViewCafeMenuControl(StorageManager* storage);
 
     const QVector<MenuItem*>& getMenuItems() const;
 
 private:
-    CafeMenu* cafe;
+    StorageManager* storage;
 };
 
 #endif // VIEWCAFEMENUCONTROL_H

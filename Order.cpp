@@ -155,8 +155,8 @@ QStringList Order::getIngredientSummary() const{
                  .arg(getStatusText());
     for (const OrderItem& item : items){
         lines << QString("\n%1 x %2").arg(item.quantity).arg(item.menuItem->getName());
-        for (const MenuItem::RecipeEntry recipe: item.menuItem->getRecipe()){
-            lines << QString("      - %1: %2").arg(recipe.ingredient->getName()).arg(recipe.quantity);
+        for (const Ingredient& ingredient: item.menuItem->getRecipe()){
+            lines << QString("      - %1: %2").arg(ingredient.getName()).arg(ingredient.getQuantity());
 
         }
     }
