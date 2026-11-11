@@ -174,7 +174,7 @@ void CustomerPanel::updateTotals()
     customerUi->pointsAvailableLabel->setText(
         QString("Loyalty Points (available: %1):").arg(customer->getLoyaltyPointsBalance()));
     customerUi->creditAvailableLabel->setText(
-        QString("Account Credit (available: $%1):").arg(customer->getAccountCreditBalance(), 0, 'f', 2));
+        QString("Account Credit (available: $%1):").arg(customer->getAccountCreditFloorBalance(), 0, 'f', 2));
 }
 
 void CustomerPanel::placeOrder()

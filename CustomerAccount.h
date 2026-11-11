@@ -4,6 +4,7 @@
 #include <Account.h>
 #include <QString>
 #include <QVector>
+#include <QtMath>
 
 class Order;
 
@@ -23,6 +24,7 @@ public:
     int getLoyaltyPointsNumber() const;
     int getLoyaltyPointsBalance() const;
     double getAccountCreditBalance() const;
+    double getAccountCreditFloorBalance() const;
 
     void setEmail(const QString& email);
     void setHomeAddress(const QString& homeAddress);
