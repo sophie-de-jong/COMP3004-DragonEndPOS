@@ -16,17 +16,12 @@
 class CafeMenu
 {
 public:
-    explicit CafeMenu(const QVector<Account*>& accounts);
+    CafeMenu();
     ~CafeMenu();
 
     const QVector<MenuItem*>& getMenuItems() const;
-    MenuItem* findMenuItem(const QString& name) const;
-
-    const QVector<Ingredient*>& getIngredients() const;
-    Ingredient* findIngredient(const QString& name) const;
-
-    // Replaces getKitchenQueue()
-    OrderQueue* getOrderQueue() const;
+    MenuItem* getMenuItem(const QString& name) const;
+    void addMenuItem(MenuItem* menuItem);
 
     Order* createOrder(CustomerAccount* customer,
                        Order::Type type,
@@ -34,12 +29,7 @@ public:
 
 private:
     void buildMenu();
-    void buildOrderHistories();
-    void buildOrderCurrent();
-
-    Ingredient* findOrCreateIngredient(const QString& name);
-
-    CustomerAccount* findCustomer(const QString& username) const;
+    void buildAccounts();
 
     Order* addHistoryOrder(CustomerAccount* customer,
                            Order::Status status,
@@ -49,12 +39,8 @@ private:
                            int pointsUsed,
                            double creditUsed);
 
-    QVector<Account*> accounts;
-    QVector<Ingredient*> ingredients;
     QVector<MenuItem*> menuItems;
     QVector<Order*> orders;
-
-    OrderQueue* orderQueue;
     int nextOrderNumber;
 };
 

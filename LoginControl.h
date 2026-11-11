@@ -1,21 +1,19 @@
 #ifndef LOGINCONTROL_H
 #define LOGINCONTROL_H
 
-#include <Account.h>
 #include <QVector>
+#include "StorageManager.h"
+#include "Account.h"
 
 class LoginControl
 {
 public:
-    LoginControl();
-    ~LoginControl();
+    LoginControl(StorageManager* storage);
 
     Account* login(const QString &login);
 
-    const QVector<Account*>& getAccounts() const;
-
 private:
-    QVector<Account*> accounts;
+    StorageManager* storage;
 };
 
 #endif // LOGINCONTROL_H

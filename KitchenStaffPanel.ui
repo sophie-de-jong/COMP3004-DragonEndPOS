@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>KitchenStaffPage</class>
- <widget class="QWidget" name="KitchenStaffPage">
+ <class>KitchenStaffPanel</class>
+ <widget class="QWidget" name="KitchenStaffPanel">
   <property name="enabled">
    <bool>true</bool>
   </property>
@@ -71,7 +71,7 @@
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="toggleDetailsButton">
+       <widget class="QPushButton" name="showOrderDetailsButton">
         <property name="enabled">
          <bool>true</bool>
         </property>
@@ -79,7 +79,7 @@
          <bool>false</bool>
         </property>
         <property name="text">
-         <string>Toggle Details</string>
+         <string>Show Order Details</string>
         </property>
        </widget>
       </item>

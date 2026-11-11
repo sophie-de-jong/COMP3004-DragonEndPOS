@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>ManagerPage</class>
- <widget class="QWidget" name="ManagerPage">
+ <class>AdminPanel</class>
+ <widget class="QWidget" name="AdminPanel">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -17,13 +17,13 @@
    <property name="geometry">
     <rect>
      <x>290</x>
-     <y>280</y>
-     <width>221</width>
+     <y>270</y>
+     <width>211</width>
      <height>17</height>
     </rect>
    </property>
    <property name="text">
-    <string>Welcome to Manager dashboard</string>
+    <string>Welcome to Admin dashboard</string>
    </property>
   </widget>
  </widget>

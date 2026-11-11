@@ -1,60 +1,57 @@
-#include "KitchenStaffPage.h"
-#include "ui_KitchenStaffPage.h"
+#include "KitchenStaffPanel.h"
+#include "ui_KitchenStaffPanel.h"
 #include <QMessageBox>
-#include <QDebug>
 
-KitchenStaffPage::KitchenStaffPage(KitchenStaffAccount* account, CafeMenu* cafe, QWidget *parent)
-    : Page(account, parent),
-      kitchenStaffUi(new Ui::KitchenStaffPage),
-      orderQueue((cafe->getOrderQueue()))
+KitchenStaffPanel::KitchenStaffPanel(KitchenStaffAccount* account, StorageManager* storage, QWidget *parent)
+    : Panel(account, parent),
+      kitchenStaffUi(new Ui::KitchenStaffPanel),
+      storage(storage)
 {
     kitchenStaffUi->setupUi(this);
 
     connect(kitchenStaffUi->completeOrderButton, &QPushButton::clicked,
-            this, &KitchenStaffPage::completeOrder);
-    connect(kitchenStaffUi->toggleDetailsButton, &QPushButton::clicked,
-            this, &KitchenStaffPage::toggleDetails);
+            this, &KitchenStaffPanel::completeOrder);
+    connect(kitchenStaffUi->showOrderDetailsButton, &QPushButton::clicked,
+            this, &KitchenStaffPanel::viewOrderDetails);
 
     populateOrderQueue();
 }
 
-KitchenStaffPage::~KitchenStaffPage()
+KitchenStaffPanel::~KitchenStaffPanel()
 {
     delete kitchenStaffUi;
 }
 
-void KitchenStaffPage::toggleDetails(){
+void KitchenStaffPanel::viewOrderDetails(){
     const int row = kitchenStaffUi->orderQueueList->currentRow();
-    if (row < 0 || row >= orderQueue->size()){
+    if (row < 0 || row >= storage->getOrderQueue().size()){
         populateOrderQueue();
         return;
     }
     populateOrderQueue();
-    Order* order = orderQueue->get(row);
-
-    QListWidgetItem* item = kitchenStaffUi->orderQueueList->item(row);
-    item->setText(order->getIngredientSummary().join("\n"));
+    Order* order = storage->getOrderQueue().get(row);
+    QMessageBox::information(this, "Order Details", order->getIngredientSummary().join("\n"));
 }
 
-void KitchenStaffPage::completeOrder(){
+void KitchenStaffPanel::completeOrder(){
     const int row = kitchenStaffUi->orderQueueList->currentRow();
-    if (row < 0 || row >= orderQueue->size()){
+    if (row < 0 || row >= storage->getOrderQueue().size()){
         QMessageBox::information(this, "No Order Selected", "Select an order, then press Complete Order.");
         return;
     }
-    Order* order = orderQueue->get(row);
+    Order* order = storage->getOrderQueue().get(row);
     order->setStatus(Order::Status::Completed);
     order->getCustomer()->addOrderToHistory(order);
     order->getCustomer()->removeCurrentOrder();
-    orderQueue->remove(order);
+    storage->getOrderQueue().remove(order);
 
     populateOrderQueue();
 
 }
 
-void KitchenStaffPage::populateOrderQueue(){
+void KitchenStaffPanel::populateOrderQueue(){
     kitchenStaffUi->orderQueueList->clear();
-    for (const auto& order : *orderQueue) {
+    for (const auto& order : storage->getOrderQueue()) {
         QStringList lines;
         lines << QString("Order #%1  |  %2  |  %3")
                      .arg(order->getOrderNumber())
@@ -63,7 +60,6 @@ void KitchenStaffPage::populateOrderQueue(){
         lines << QString("  Items: %1").arg(order->getItemsSummary());
 
         auto* item = new QListWidgetItem(lines.join("\n"));
-        item->setData(Qt::UserRole, order->getOrderNumber());
         kitchenStaffUi->orderQueueList->addItem(item);
     }
 }

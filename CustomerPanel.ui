@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>CustomerPage</class>
- <widget class="QWidget" name="CustomerPage">
+ <class>CustomerPanel</class>
+ <widget class="QWidget" name="CustomerPanel">
   <property name="geometry">
    <rect>
     <x>0</x>

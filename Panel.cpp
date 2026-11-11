@@ -1,21 +1,21 @@
-#include "Page.h"
-#include "ui_Page.h"
+#include "Panel.h"
+#include "ui_Panel.h"
 
 #include <QPushButton>
 
-Page::Page(Account* account, QWidget *parent)
+Panel::Panel(Account* account, QWidget *parent)
     : QWidget(parent),
-      ui(new Ui::Page)
+      ui(new Ui::Panel)
 {
     ui->setupUi(this);
     ui->userLabel->setText("Logged in as " + account->getName());
     connect(ui->logoutButton,
             &QPushButton::clicked,
             this,
-            &Page::logoutRequested);
+            &Panel::logoutRequested);
 }
 
-Page::~Page()
+Panel::~Panel()
 {
     delete ui;
 }

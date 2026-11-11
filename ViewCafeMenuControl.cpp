@@ -1,12 +1,11 @@
 #include "ViewCafeMenuControl.h"
-#include "CafeMenu.h"
 
-ViewCafeMenuControl::ViewCafeMenuControl(CafeMenu* cafe)
-    : cafe(cafe)
+ViewCafeMenuControl::ViewCafeMenuControl(StorageManager* storage)
+    : storage(storage)
 {
 }
 
 const QVector<MenuItem*>& ViewCafeMenuControl::getMenuItems() const
 {
-    return cafe->getMenuItems();
+    return storage->getCafeMenu().getMenuItems();
 }

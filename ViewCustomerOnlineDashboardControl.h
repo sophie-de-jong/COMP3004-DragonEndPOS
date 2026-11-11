@@ -10,14 +10,13 @@ class CustomerAccount;
 class ViewCustomerOnlineDashboardControl
 {
 public:
-    explicit ViewCustomerOnlineDashboardControl(CustomerAccount* customer);
+    ViewCustomerOnlineDashboardControl(CustomerAccount* customer);
 
     CustomerAccount* getCustomer() const;
     Order* getCurrentOrder() const;
     QVector<Order*> getOrderHistory() const;
-
-    // Business logic for validating and updating contact info
-    QString updateContactInfo(const QString& email, const QString& address);
+    bool updateEmail(const QString& email);
+    bool updateAddress(const QString& address);
 
 private:
     CustomerAccount* customer;

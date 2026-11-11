@@ -11,24 +11,26 @@ CONFIG += c++11
 SOURCES += \
     Account.cpp \
     AdminAccount.cpp \
-    AdminPage.cpp \
+    AdminPanel.cpp \
     CafeMenu.cpp \
     CashierAccount.cpp \
-    CashierPage.cpp \
+    CashierPanel.cpp \
     CustomerAccount.cpp \
-    CustomerPage.cpp \
+    CustomerPanel.cpp \
     Ingredient.cpp \
     KitchenStaffAccount.cpp \
-    KitchenStaffPage.cpp \
+    KitchenStaffPanel.cpp \
     LoginControl.cpp \
+    MainControl.cpp \
     MainWindow.cpp \
     ManagerAccount.cpp \
-    ManagerPage.cpp \
+    ManagerPanel.cpp \
     MenuItem.cpp \
     Order.cpp \
     OrderQueue.cpp \
-    Page.cpp \
+    Panel.cpp \
     PlaceOnlineOrderControl.cpp \
+    StorageManager.cpp \
     ViewCafeMenuControl.cpp \
     ViewCustomerOnlineDashboardControl.cpp \
     main.cpp
@@ -36,35 +38,37 @@ SOURCES += \
 HEADERS += \
     Account.h \
     AdminAccount.h \
-    AdminPage.h \
+    AdminPanel.h \
     CafeMenu.h \
     CashierAccount.h \
-    CashierPage.h \
+    CashierPanel.h \
     CustomerAccount.h \
-    CustomerPage.h \
+    CustomerPanel.h \
     Ingredient.h \
     KitchenStaffAccount.h \
-    KitchenStaffPage.h \
+    KitchenStaffPanel.h \
     LoginControl.h \
+    MainControl.h \
     MainWindow.h \
     ManagerAccount.h \
-    ManagerPage.h \
+    ManagerPanel.h \
     MenuItem.h \
     Order.h \
     OrderQueue.h \
-    Page.h \
+    Panel.h \
     PlaceOnlineOrderControl.h \
+    StorageManager.h \
     ViewCafeMenuControl.h \
     ViewCustomerOnlineDashboardControl.h
 
 FORMS += \
-    AdminPage.ui \
-    CashierPage.ui \
-    CustomerPage.ui \
-    KitchenStaffPage.ui \
+    AdminPanel.ui \
+    CashierPanel.ui \
+    CustomerPanel.ui \
+    KitchenStaffPanel.ui \
     MainWindow.ui \
-    ManagerPage.ui \
-    Page.ui
+    ManagerPanel.ui \
+    Panel.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin

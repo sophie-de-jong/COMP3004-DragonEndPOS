@@ -31,16 +31,22 @@ QVector<Order*> ViewCustomerOnlineDashboardControl::getOrderHistory() const
     return history;
 }
 
-QString ViewCustomerOnlineDashboardControl::updateContactInfo(const QString& email, const QString& address)
+bool ViewCustomerOnlineDashboardControl::updateEmail(const QString &email)
 {
     if (email.isEmpty() || !email.contains('@')) {
-        return "Please enter a valid email address.";
-    }
-    if (address.isEmpty()) {
-        return "Please enter your home address.";
+        return false;
     }
 
     customer->setEmail(email);
+    return true;
+}
+
+bool ViewCustomerOnlineDashboardControl::updateAddress(const QString &address)
+{
+    if (address.isEmpty()) {
+        return false;
+    }
+
     customer->setHomeAddress(address);
-    return QString(); //empty string means success
+    return true;
 }
