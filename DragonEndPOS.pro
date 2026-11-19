@@ -1,4 +1,4 @@
-QT       += core gui
+QT       += core gui sql
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
@@ -8,69 +8,78 @@ CONFIG += c++11
 # In order to do so, uncomment the following line.
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
+INCLUDEPATH += src
+
 SOURCES += \
-    Account.cpp \
-    AdminAccount.cpp \
-    AdminPanel.cpp \
-    CafeMenu.cpp \
-    CashierAccount.cpp \
-    CashierPanel.cpp \
-    CustomerAccount.cpp \
-    CustomerPanel.cpp \
-    Ingredient.cpp \
-    KitchenStaffAccount.cpp \
-    KitchenStaffPanel.cpp \
-    LoginControl.cpp \
-    MainControl.cpp \
-    MainWindow.cpp \
-    ManagerAccount.cpp \
-    ManagerPanel.cpp \
-    MenuItem.cpp \
-    Order.cpp \
-    OrderQueue.cpp \
-    Panel.cpp \
-    PlaceOnlineOrderControl.cpp \
-    StorageManager.cpp \
-    ViewCafeMenuControl.cpp \
-    ViewCustomerOnlineDashboardControl.cpp \
-    ViewOrderQueueControl.cpp \
-    main.cpp
+    src/Account.cpp \
+    src/AdminAccount.cpp \
+    src/AdminPanel.cpp \
+    src/CafeMenu.cpp \
+    src/CashierAccount.cpp \
+    src/CashierPanel.cpp \
+    src/CustomerAccount.cpp \
+    src/CustomerPanel.cpp \
+    src/Ingredient.cpp \
+    src/KitchenStaffAccount.cpp \
+    src/KitchenStaffPanel.cpp \
+    src/LoginControl.cpp \
+    src/MainControl.cpp \
+    src/MainWindow.cpp \
+    src/ManagerAccount.cpp \
+    src/ManagerPanel.cpp \
+    src/MenuItem.cpp \
+    src/Order.cpp \
+    src/OrderQueue.cpp \
+    src/Panel.cpp \
+    src/PlaceOnlineOrderControl.cpp \
+    src/StorageManager.cpp \
+    src/ViewCafeMenuControl.cpp \
+    src/ViewCustomerOnlineDashboardControl.cpp \
+    src/ViewOrderQueueControl.cpp \
+    src/main.cpp
 
 HEADERS += \
-    Account.h \
-    AdminAccount.h \
-    AdminPanel.h \
-    CafeMenu.h \
-    CashierAccount.h \
-    CashierPanel.h \
-    CustomerAccount.h \
-    CustomerPanel.h \
-    Ingredient.h \
-    KitchenStaffAccount.h \
-    KitchenStaffPanel.h \
-    LoginControl.h \
-    MainControl.h \
-    MainWindow.h \
-    ManagerAccount.h \
-    ManagerPanel.h \
-    MenuItem.h \
-    Order.h \
-    OrderQueue.h \
-    Panel.h \
-    PlaceOnlineOrderControl.h \
-    StorageManager.h \
-    ViewCafeMenuControl.h \
-    ViewCustomerOnlineDashboardControl.h \
-    ViewOrderQueueControl.h
+    src/Account.h \
+    src/AdminAccount.h \
+    src/AdminPanel.h \
+    src/CafeMenu.h \
+    src/CashierAccount.h \
+    src/CashierPanel.h \
+    src/CustomerAccount.h \
+    src/CustomerPanel.h \
+    src/Ingredient.h \
+    src/KitchenStaffAccount.h \
+    src/KitchenStaffPanel.h \
+    src/LoginControl.h \
+    src/MainControl.h \
+    src/MainWindow.h \
+    src/ManagerAccount.h \
+    src/ManagerPanel.h \
+    src/MenuItem.h \
+    src/Order.h \
+    src/OrderQueue.h \
+    src/Panel.h \
+    src/PlaceOnlineOrderControl.h \
+    src/StorageManager.h \
+    src/ViewCafeMenuControl.h \
+    src/ViewCustomerOnlineDashboardControl.h \
+    src/ViewOrderQueueControl.h
 
 FORMS += \
-    AdminPanel.ui \
-    CashierPanel.ui \
-    CustomerPanel.ui \
-    KitchenStaffPanel.ui \
-    MainWindow.ui \
-    ManagerPanel.ui \
-    Panel.ui
+    ui/AdminPanel.ui \
+    ui/CashierPanel.ui \
+    ui/CustomerPanel.ui \
+    ui/KitchenStaffPanel.ui \
+    ui/MainWindow.ui \
+    ui/ManagerPanel.ui \
+    ui/Panel.ui
+
+# Copy db to build directory on first build
+copydb.commands = test -f $$OUT_PWD/DragonEndPOS.sqlite3 \
+	|| cp $$PWD/DragonEndPOS.sqlite3 $$OUT_PWD/
+
+QMAKE_EXTRA_TARGETS += copydb
+PRE_TARGETDEPS += copydb
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
