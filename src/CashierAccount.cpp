@@ -1,11 +1,6 @@
 #include "CashierAccount.h"
 
 CashierAccount::CashierAccount(const QString &name, const QString &username, int staffId)
-    : Account(name, username), staffId(staffId)
+    : Account(staffId, name, username)
 {
-}
-
-int CashierAccount::getStaffId()
-{
-    return staffId;
 }

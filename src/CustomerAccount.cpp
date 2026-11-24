@@ -7,7 +7,7 @@ CustomerAccount::CustomerAccount(const QString& name,
                                  int loyaltyPointsNumber,
                                  int loyaltyPointsBalance,
                                  double accountCreditBalance)
-    : Account(name, username),
+    : Account(loyaltyPointsNumber, name, username),
       email(email),
       homeAddress(homeAddress),
       loyaltyPointsNumber(loyaltyPointsNumber),
@@ -25,11 +25,6 @@ const QString& CustomerAccount::getEmail() const
 const QString& CustomerAccount::getHomeAddress() const
 {
     return homeAddress;
-}
-
-int CustomerAccount::getLoyaltyPointsNumber() const
-{
-    return loyaltyPointsNumber;
 }
 
 int CustomerAccount::getLoyaltyPointsBalance() const
@@ -91,19 +86,4 @@ Order* CustomerAccount::getCurrentOrder() const
 void CustomerAccount::setCurrentOrder(Order* order)
 {
     currentOrder = order;
-}
-
-void CustomerAccount::removeCurrentOrder(){
-    currentOrder = nullptr;
-}
-
-const QVector<Order*>& CustomerAccount::getOrderHistory() const
-{
-    return orderHistory;
-}
-
-void CustomerAccount::addOrderToHistory(Order* order)
-{
-    if (order)
-        orderHistory.append(order);
 }

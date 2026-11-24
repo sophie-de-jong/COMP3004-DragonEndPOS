@@ -6,6 +6,7 @@
 #include <QPair>
 #include "MenuItem.h"
 #include "StorageManager.h"
+#include "OrderItem.h"
 
 class CafeMenu;
 class CustomerAccount;
@@ -27,14 +28,14 @@ public:
 
     OrderSummary calculateSummary(double subtotal, int availablePoints, double availableCredit, int requestedPoints, double requestedCredit);
     QString placeOrder(CustomerAccount* customer, int pointsUsed, double creditUsed);
-    const QVector<QPair<MenuItem*, int>>& getCart();
-    void addItem(MenuItem* item, int quantity);
+    const QVector<OrderItem>& getCart();
+    void addItem(OrderItem item);
     void removeItem(int index);
     void clearCart();
 
 private:
     StorageManager* storage;
-    QVector<QPair<MenuItem*, int>> cart;
+    QVector<OrderItem> cart;
 };
 
 #endif // PLACEONLINEORDERCONTROL_H

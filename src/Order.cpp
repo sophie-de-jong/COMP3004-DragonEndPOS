@@ -5,17 +5,13 @@ constexpr double Order::TaxRate;
 constexpr double Order::MaxLoyaltyCoverage;
 constexpr double Order::DollarsPerLoyaltyPt;
 
-double Order::OrderItem::lineTotal() const
-{
-    return menuItem->getPrice() * quantity;
-}
-
-Order::Order(int orderNumber,
-             CustomerAccount* customer,
+Order::Order(
+             int customerId,
              Type type,
              const QDateTime& placedAt)
-    : orderNumber(orderNumber),
-      customer(customer),
+    :
+      orderNumber(0),
+      customerId(customerId),
       type(type),
       status(InProgress),
       placedAt(placedAt),
@@ -31,9 +27,14 @@ int Order::getOrderNumber() const
     return orderNumber;
 }
 
-CustomerAccount* Order::getCustomer() const
+void Order::setOrderNumber(int orderNum)
 {
-    return customer;
+    this->orderNumber = orderNum;
+}
+
+int Order::getCustomerId() const
+{
+    return customerId;
 }
 
 Order::Type Order::getType() const
@@ -56,13 +57,12 @@ const QDateTime& Order::getPlacedAt() const
     return placedAt;
 }
 
-void Order::addItem(MenuItem* menuItem, int quantity)
+void Order::addItem(OrderItem orderItem)
 {
-    if (menuItem && quantity > 0)
-        items.append(OrderItem{ menuItem, quantity });
+    items.append(orderItem);
 }
 
-const QVector<Order::OrderItem>& Order::getItems() const
+const QVector<OrderItem>& Order::getItems() const
 {
     return items;
 }
@@ -71,7 +71,7 @@ double Order::getSubtotal() const
 {
     double subtotal = 0.0;
     for (const OrderItem& item : items)
-        subtotal += item.lineTotal();
+        subtotal += item.getPrice();
     return subtotal;
 }
 
@@ -105,11 +105,6 @@ int Order::getLoyaltyPointsEarned() const
     return loyaltyPointsEarned;
 }
 
-void Order::setLoyaltyPointsEarned(int points)
-{
-    loyaltyPointsEarned = points;
-}
-
 void Order::applyPayment(int pointsUsed, double creditUsed)
 {
     loyaltyPointsUsed = pointsUsed;
@@ -119,7 +114,10 @@ void Order::applyPayment(int pointsUsed, double creditUsed)
     if (amountCharged < 0.0)
         amountCharged = 0.0;
 
-    loyaltyPointsEarned = calculateEarnedPoints(amountCharged, pointsUsed);
+    if (pointsUsed > 0)
+        return;
+
+    loyaltyPointsEarned = static_cast<int>(std::floor(amountCharged / DollarsPerLoyaltyPt));
 }
 
 QString Order::getStatusText() const
@@ -142,7 +140,7 @@ QString Order::getItemsSummary() const
 {
     QStringList parts;
     for (const OrderItem& item : items)
-        parts << QString("%1 x %2").arg(item.quantity).arg(item.menuItem->getName());
+        parts << QString("%1 x %2").arg(item.getQuantity()).arg(item.getMenuItem()->getName());
     return parts.join(", ");
 }
 
@@ -154,8 +152,8 @@ QStringList Order::getIngredientSummary() const{
                  .arg(getPlacedAt().toString("yyyy-MM-dd HH:mm"))
                  .arg(getStatusText());
     for (const OrderItem& item : items){
-        lines << QString("\n%1 x %2").arg(item.quantity).arg(item.menuItem->getName());
-        for (const Ingredient& ingredient: item.menuItem->getRecipe()){
+        lines << QString("\n%1 x %2").arg(item.getQuantity()).arg(item.getMenuItem()->getName());
+        for (const Ingredient& ingredient: item.getMenuItem()->getRecipe()){
             lines << QString("      - %1: %2").arg(ingredient.getName()).arg(ingredient.getQuantity());
 
         }
@@ -167,11 +165,4 @@ int Order::maxRedeemablePoints(double subtotal, int availablePoints)
 {
     const int byRule = static_cast<int>(std::floor(subtotal * MaxLoyaltyCoverage + 1e-9));
     return qMin(availablePoints, qMax(0, byRule));
-}
-
-int Order::calculateEarnedPoints(double amountCharged, int pointsUsed)
-{
-    if (pointsUsed > 0)
-        return 0;
-    return static_cast<int>(std::floor(amountCharged / DollarsPerLoyaltyPt + 1e-9));
 }

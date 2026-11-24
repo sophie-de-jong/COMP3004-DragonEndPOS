@@ -1,34 +1,22 @@
 #ifndef STORAGEMANAGER_H
 #define STORAGEMANAGER_H
 
-#include "CafeMenu.h"
-#include "OrderQueue.h"
+#include "AccountRepository.h"
+#include "MenuItemRepository.h"
+#include "OrderRepository.h"
+#include "QSqlDatabase"
 
 class StorageManager
 {
 public:
     StorageManager();
-    ~StorageManager();
 
-    const QVector<Account*>& getAccounts();
-    CafeMenu& getCafeMenu();
-    OrderQueue& getOrderQueue();
+    AccountRepository accounts;
+    MenuItemRepository menuItems;
+    OrderRepository orders;
 
 private:
-    CafeMenu cafeMenu;
-    OrderQueue orderQueue;
-    QVector<Account*> accounts;
-
-    // Used by constructor to populate storage with default data (will be replaced with db in D2)
-    void buildCafeMenu();
-    void buildAccounts();
-    void addHistoryOrder(CustomerAccount* customer,
-                         Order::Status status,
-                         Order::Type type,
-                         const QDateTime& placedAt,
-                         const QVector<QPair<QString, int>>& itemNames,
-                         int pointsUsed,
-                         double creditUsed);
+    QSqlDatabase db;
 };
 
 #endif // STORAGEMANAGER_H

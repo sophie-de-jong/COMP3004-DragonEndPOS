@@ -5,7 +5,7 @@ ViewCafeMenuControl::ViewCafeMenuControl(StorageManager* storage)
 {
 }
 
-const QVector<MenuItem*>& ViewCafeMenuControl::getMenuItems() const
+const QVector<MenuItem*> ViewCafeMenuControl::getMenuItems() const
 {
-    return storage->getCafeMenu().getMenuItems();
+    return storage->menuItems.getAll();
 }

@@ -4,13 +4,14 @@
 #include <QVector>
 #include <QString>
 #include "Order.h"
+#include "StorageManager.h"
 
 class CustomerAccount;
 
 class ViewCustomerOnlineDashboardControl
 {
 public:
-    ViewCustomerOnlineDashboardControl(CustomerAccount* customer);
+    ViewCustomerOnlineDashboardControl(StorageManager* storage, CustomerAccount* customer);
 
     CustomerAccount* getCustomer() const;
     Order* getCurrentOrder() const;
@@ -19,6 +20,7 @@ public:
     bool updateAddress(const QString& address);
 
 private:
+    StorageManager* storage;
     CustomerAccount* customer;
 };
 

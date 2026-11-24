@@ -2,8 +2,8 @@
 #include "CustomerAccount.h"
 #include <algorithm>
 
-ViewCustomerOnlineDashboardControl::ViewCustomerOnlineDashboardControl(CustomerAccount* customer)
-    : customer(customer)
+ViewCustomerOnlineDashboardControl::ViewCustomerOnlineDashboardControl(StorageManager* storage, CustomerAccount* customer)
+    : storage(storage), customer(customer)
 {
 }
 
@@ -22,7 +22,7 @@ QVector<Order*> ViewCustomerOnlineDashboardControl::getOrderHistory() const
 {
     if (!customer) return QVector<Order*>();
 
-    QVector<Order*> history = customer->getOrderHistory();
+    QVector<Order*> history = storage->orders.getHistory(customer->getId());
 
     //sort newest first
     std::sort(history.begin(), history.end(),
