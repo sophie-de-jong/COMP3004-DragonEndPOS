@@ -18,7 +18,7 @@ CustomerPanel::CustomerPanel(CustomerAccount* account, StorageManager* storage, 
     : Panel(account, parent),
       customerUi(new Ui::CustomerPanel),
       menuControl(new ViewCafeMenuControl(storage)),
-      dashboardControl(new ViewCustomerOnlineDashboardControl(account)),
+      dashboardControl(new ViewCustomerOnlineDashboardControl(storage, account)),
       orderControl(new PlaceOnlineOrderControl(storage))
 {
     customerUi->setupUi(this);
@@ -110,7 +110,8 @@ void CustomerPanel::addSelectedItem()
     MenuItem* item = items[index];
     const int quantity = customerUi->quantitySpin->value();
 
-    orderControl->addItem(item, quantity);
+    OrderItem orderItem(item, quantity);
+    orderControl->addItem(orderItem);
 
     populateCartList();
     updateTotals();
@@ -132,11 +133,11 @@ void CustomerPanel::removeSelectedItem()
 void CustomerPanel::populateCartList()
 {
     customerUi->cartList->clear();
-    for (const auto& entry : orderControl->getCart()) {
+    for (const auto& item : orderControl->getCart()) {
         const QString text = QString("%1 x %2 - $%3")
-                                 .arg(entry.second)
-                                 .arg(entry.first->getName())
-                                 .arg(entry.first->getPrice() * entry.second, 0, 'f', 2);
+                                 .arg(item.getQuantity())
+                                 .arg(item.getMenuItem()->getName())
+                                 .arg(item.getPrice(), 0, 'f', 2);
         customerUi->cartList->addItem(text);
     }
 }
@@ -144,8 +145,8 @@ void CustomerPanel::populateCartList()
 void CustomerPanel::updateTotals()
 {
     double subtotal = 0.0;
-    for (const auto& entry : orderControl->getCart()) {
-        subtotal += entry.first->getPrice() * entry.second;
+    for (const auto& item : orderControl->getCart()) {
+        subtotal += item.getPrice();
     }
 
     CustomerAccount* customer = dashboardControl->getCustomer();
@@ -214,7 +215,7 @@ void CustomerPanel::refreshDashboard()
 
     customerUi->nameValueLabel->setText(customer->getName());
     customerUi->usernameValueLabel->setText(customer->getUsername());
-    customerUi->loyaltyNumberValueLabel->setText(QString::number(customer->getLoyaltyPointsNumber()));
+    customerUi->loyaltyNumberValueLabel->setText(QString::number(customer->getId()));
     customerUi->pointsBalanceValueLabel->setText(QString("%1 pts").arg(customer->getLoyaltyPointsBalance()));
     customerUi->creditBalanceValueLabel->setText(QString("$%1").arg(customer->getAccountCreditBalance(), 0, 'f', 2));
     customerUi->emailEdit->setText(customer->getEmail());
@@ -231,8 +232,8 @@ void CustomerPanel::refreshDashboard()
                      .arg(current->getTypeText());
         lines << QString("Placed: %1").arg(current->getPlacedAt().toString("yyyy-MM-dd:HH:mm"));
         lines << "Items:";
-        for (const Order::OrderItem& item : current->getItems())
-            lines << QString("  %1 x %2").arg(item.quantity).arg(item.menuItem->getName());
+        for (const OrderItem& item : current->getItems())
+            lines << QString("  %1 x %2").arg(item.getQuantity()).arg(item.getMenuItem()->getName());
 
         lines << QString("Subtotal: $%1").arg(current->getSubtotal(), 0, 'f', 2);
         lines << QString("Tax (15%): $%1").arg(current->getTax(), 0, 'f', 2);

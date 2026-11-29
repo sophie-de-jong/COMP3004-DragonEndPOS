@@ -21,7 +21,6 @@ public:
 
     const QString& getEmail() const;
     const QString& getHomeAddress() const;
-    int getLoyaltyPointsNumber() const;
     int getLoyaltyPointsBalance() const;
     double getAccountCreditBalance() const;
     double getAccountCreditFloorBalance() const;
@@ -36,10 +35,6 @@ public:
 
     Order* getCurrentOrder() const;
     void setCurrentOrder(Order* order);
-    void removeCurrentOrder();
-
-    const QVector<Order*>& getOrderHistory() const;
-    void addOrderToHistory(Order* order);
 
 private:
     QString email;
@@ -48,7 +43,6 @@ private:
     int loyaltyPointsBalance;
     double accountCreditBalance;
     Order* currentOrder;
-    QVector<Order*> orderHistory;
 };
 
 #endif // CUSTOMERACCOUNT_H

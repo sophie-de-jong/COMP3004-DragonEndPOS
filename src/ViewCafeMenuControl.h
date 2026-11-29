@@ -10,7 +10,7 @@ class ViewCafeMenuControl
 public:
     explicit ViewCafeMenuControl(StorageManager* storage);
 
-    const QVector<MenuItem*>& getMenuItems() const;
+    const QVector<MenuItem*> getMenuItems() const;
 
 private:
     StorageManager* storage;

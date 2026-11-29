@@ -13,9 +13,13 @@ LoginControl::LoginControl(StorageManager* storage)
 
 Account* LoginControl::login(const QString &login)
 {
-    for (Account* account : storage->getAccounts()) {
-        if (account->getUsername() == login || account->getName() == login)
-            return account;
+    bool ok = false;
+    int account_id = login.toInt(&ok);
+    
+    if (ok) {
+        return storage->accounts.get(account_id);
+    } else {
+        return storage->accounts.getByUsername(login);
     }
     return nullptr;
 }

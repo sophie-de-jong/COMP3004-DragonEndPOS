@@ -9,6 +9,7 @@
 #include <cmath>
 #include "MenuItem.h"
 #include "CustomerAccount.h"
+#include "OrderItem.h"
 
 class Order
 {
@@ -16,31 +17,21 @@ public:
     enum Status { InProgress, Completed, PickedUp, Cancelled };
     enum Type   { Online, InPerson };
 
-    struct OrderItem
-    {
-        MenuItem* menuItem;
-        int quantity;
-
-        double lineTotal() const;
-    };
-
     static constexpr double TaxRate             = 0.15;
     static constexpr double MaxLoyaltyCoverage  = 0.5;
     static constexpr double DollarsPerLoyaltyPt = 3.0;
 
-    Order(int orderNumber,
-          CustomerAccount* customer,
-          Type type,
-          const QDateTime& placedAt);
+    Order(int customerId, Type type, const QDateTime& placedAt);
 
     int getOrderNumber() const;
-    CustomerAccount* getCustomer() const;
+    void setOrderNumber(int orderNum);
+    int getCustomerId() const;
     Type getType() const;
     Status getStatus() const;
     void setStatus(Status status);
     const QDateTime& getPlacedAt() const;
 
-    void addItem(MenuItem* menuItem, int quantity);
+    void addItem(OrderItem orderItem);
     const QVector<OrderItem>& getItems() const;
 
     double getSubtotal() const;
@@ -61,11 +52,10 @@ public:
     QStringList getIngredientSummary() const;
 
     static int maxRedeemablePoints(double subtotal, int availablePoints);
-    static int calculateEarnedPoints(double amountCharged, int pointsUsed);
 
 private:
     int orderNumber;
-    CustomerAccount* customer;
+    int customerId;
     Type type;
     Status status;
     QDateTime placedAt;

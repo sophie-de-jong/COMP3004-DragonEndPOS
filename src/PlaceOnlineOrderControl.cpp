@@ -37,13 +37,11 @@ PlaceOnlineOrderControl::OrderSummary PlaceOnlineOrderControl::calculateSummary(
 QString PlaceOnlineOrderControl::placeOrder(CustomerAccount* customer, int pointsUsed, double creditUsed)
 {
     if (!customer) return "No customer is logged in.";
-    if (customer->getCurrentOrder()) return "Only one order can be placed at a time";
     if (cart.isEmpty()) return "Your order is empty.";
 
     double subtotal = 0.0;
-    for (const auto& entry : cart) {
-        if (!entry.first || entry.second <= 0) return "The order contains an invalid item.";
-        subtotal += entry.first->getPrice() * entry.second;
+    for (const auto& item : cart) {
+        subtotal += item.getPrice();
     }
 
     //validate the numbers passed from the UI
@@ -52,37 +50,35 @@ QString PlaceOnlineOrderControl::placeOrder(CustomerAccount* customer, int point
     if (pointsUsed > summary.maxPointsAllowed) return "Invalid loyalty points amount.";
     if (creditUsed > summary.maxCreditAllowed + 1e-9) return "Invalid account credit amount.";
 
-    Order* order = storage->getCafeMenu().createOrder(customer, Order::Online, QDateTime::currentDateTime());
-    for (const auto& entry : cart) order->addItem(entry.first, entry.second);
-
+    Order* order = new Order(customer->getId(), Order::Online, QDateTime::currentDateTime());
+    for (const auto& item : cart) order->addItem(item);
     order->applyPayment(pointsUsed, creditUsed);
+    int orderNumber = storage->orders.add(order);
+    order->setOrderNumber(orderNumber);
 
     customer->deductLoyaltyPoints(pointsUsed);
     customer->deductAccountCredit(creditUsed);
     customer->setCurrentOrder(order);
-    storage->getOrderQueue().enqueue(order);
+    storage->accounts.save(customer);
 
     return QString();
 }
 
-const QVector<QPair<MenuItem*, int>>& PlaceOnlineOrderControl::getCart()
+const QVector<OrderItem>& PlaceOnlineOrderControl::getCart()
 {
     return cart;
 }
 
-void PlaceOnlineOrderControl::addItem(MenuItem* item, int quantity)
+void PlaceOnlineOrderControl::addItem(OrderItem item)
 {
-    if (!item || quantity <= 0)
-        return;
-
-    for (auto& entry : cart) {
-        if (entry.first == item) {
-            entry.second += quantity;
+    for (auto& cart_item : cart) {
+        if (cart_item.getMenuItem() == item.getMenuItem()) {
+            cart_item.setQuantity(cart_item.getQuantity() + item.getQuantity());
             return;
         }
     }
 
-    cart.append(qMakePair(item, quantity));
+    cart.append(item);
 }
 
 void PlaceOnlineOrderControl::removeItem(int index)

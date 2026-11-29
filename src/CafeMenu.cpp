@@ -38,12 +38,3 @@ void CafeMenu::addMenuItem(MenuItem *menuItem)
 {
     menuItems.append(menuItem);
 }
-
-Order* CafeMenu::createOrder(CustomerAccount* customer,
-                             Order::Type type,
-                             const QDateTime& placedAt)
-{
-    Order* order = new Order(nextOrderNumber++, customer, type, placedAt);
-    orders.append(order);
-    return order;
-}

@@ -6,13 +6,15 @@
 class Account
 {
 public:
-    Account(const QString &name, const QString &username);
+    Account(int accountId, const QString &name, const QString &username);
     virtual ~Account() = default;
 
+    int getId();
     const QString& getName();
     const QString& getUsername();
 
 private:
+    int accountId;
     QString name;
     QString username;
 };

@@ -7,11 +7,6 @@ class AdminAccount: public Account
 {
 public:
     AdminAccount(const QString &name, const QString &username, int staffId);
-
-    int getStaffId();
-
-private:
-    int staffId;
 };
 
 #endif // ADMINACCOUNT_H

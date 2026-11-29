@@ -11,11 +11,6 @@ void OrderQueue::enqueue(Order* order)
     }
 }
 
-Order* OrderQueue::dequeue()
-{
-    return queue.isEmpty() ? nullptr : queue.dequeue();
-}
-
 Order* OrderQueue::get(int index) const
 {
     return queue.value(index, nullptr);
@@ -34,9 +29,4 @@ bool OrderQueue::isEmpty() const
 int OrderQueue::size() const
 {
     return queue.size();
-}
-
-void OrderQueue::remove(Order* order)
-{
-    queue.removeAll(order);
 }

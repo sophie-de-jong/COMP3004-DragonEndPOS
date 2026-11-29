@@ -1,11 +1,6 @@
 #include "ManagerAccount.h"
 
 ManagerAccount::ManagerAccount(const QString &name, const QString &username, int staffId)
-    : Account(name, username), staffId(staffId)
+    : Account(staffId, name, username)
 {
-}
-
-int ManagerAccount::getStaffId()
-{
-    return staffId;
 }

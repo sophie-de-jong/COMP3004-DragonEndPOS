@@ -12,9 +12,9 @@ INCLUDEPATH += src
 
 SOURCES += \
     src/Account.cpp \
+    src/AccountRepository.cpp \
     src/AdminAccount.cpp \
     src/AdminPanel.cpp \
-    src/CafeMenu.cpp \
     src/CashierAccount.cpp \
     src/CashierPanel.cpp \
     src/CustomerAccount.cpp \
@@ -28,8 +28,11 @@ SOURCES += \
     src/ManagerAccount.cpp \
     src/ManagerPanel.cpp \
     src/MenuItem.cpp \
+    src/MenuItemRepository.cpp \
     src/Order.cpp \
+    src/OrderItem.cpp \
     src/OrderQueue.cpp \
+    src/OrderRepository.cpp \
     src/Panel.cpp \
     src/PlaceOnlineOrderControl.cpp \
     src/StorageManager.cpp \
@@ -40,9 +43,9 @@ SOURCES += \
 
 HEADERS += \
     src/Account.h \
+    src/AccountRepository.h \
     src/AdminAccount.h \
     src/AdminPanel.h \
-    src/CafeMenu.h \
     src/CashierAccount.h \
     src/CashierPanel.h \
     src/CustomerAccount.h \
@@ -56,8 +59,11 @@ HEADERS += \
     src/ManagerAccount.h \
     src/ManagerPanel.h \
     src/MenuItem.h \
+    src/MenuItemRepository.h \
     src/Order.h \
+    src/OrderItem.h \
     src/OrderQueue.h \
+    src/OrderRepository.h \
     src/Panel.h \
     src/PlaceOnlineOrderControl.h \
     src/StorageManager.h \
@@ -75,8 +81,7 @@ FORMS += \
     ui/Panel.ui
 
 # Copy db to build directory on first build
-copydb.commands = test -f $$OUT_PWD/DragonEndPOS.sqlite3 \
-	|| cp $$PWD/DragonEndPOS.sqlite3 $$OUT_PWD/
+copydb.commands = test -f $$OUT_PWD/DragonEndPOS.db || cp $$PWD/DragonEndPOS.db $$OUT_PWD/
 
 QMAKE_EXTRA_TARGETS += copydb
 PRE_TARGETDEPS += copydb
