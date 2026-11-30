@@ -15,6 +15,7 @@ SOURCES += \
     src/AccountRepository.cpp \
     src/AdminAccount.cpp \
     src/AdminPanel.cpp \
+    src/CancelOnlineOrderControl.cpp \
     src/CashierAccount.cpp \
     src/CashierPanel.cpp \
     src/CustomerAccount.cpp \
@@ -46,6 +47,7 @@ HEADERS += \
     src/AccountRepository.h \
     src/AdminAccount.h \
     src/AdminPanel.h \
+    src/CancelOnlineOrderControl.h \
     src/CashierAccount.h \
     src/CashierPanel.h \
     src/CustomerAccount.h \

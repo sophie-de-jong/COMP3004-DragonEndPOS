@@ -293,6 +293,16 @@
         </widget>
        </item>
        <item>
+        <widget class="QPushButton" name="cancelOrderButton">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+         <property name="text">
+          <string>Cancel Current Order</string>
+         </property>
+        </widget>
+       </item>
+       <item>
         <widget class="QLabel" name="historyTitleLabel">
          <property name="text">
           <string>Order History (last 5 orders):</string>

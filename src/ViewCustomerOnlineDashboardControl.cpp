@@ -15,6 +15,11 @@ CustomerAccount* ViewCustomerOnlineDashboardControl::getCustomer() const
 Order* ViewCustomerOnlineDashboardControl::getCurrentOrder() const
 {
     if (!customer) return nullptr;
+
+    //reload so status changes made by staff are shown
+    delete customer->getCurrentOrder();
+    customer->setCurrentOrder(storage->orders.getCurrentOrder(customer->getId()));
+
     return customer->getCurrentOrder();
 }
 
@@ -38,7 +43,7 @@ bool ViewCustomerOnlineDashboardControl::updateEmail(const QString &email)
     }
 
     customer->setEmail(email);
-    return true;
+    return storage->accounts.save(customer);
 }
 
 bool ViewCustomerOnlineDashboardControl::updateAddress(const QString &address)
@@ -48,5 +53,5 @@ bool ViewCustomerOnlineDashboardControl::updateAddress(const QString &address)
     }
 
     customer->setHomeAddress(address);
-    return true;
+    return storage->accounts.save(customer);
 }
