@@ -9,6 +9,7 @@
 #include "PlaceOnlineOrderControl.h"
 #include "ViewCafeMenuControl.h"
 #include "ViewCustomerOnlineDashboardControl.h"
+#include "CancelOnlineOrderControl.h"
 
 #include <QMessageBox>
 #include <QSignalBlocker>
@@ -19,7 +20,8 @@ CustomerPanel::CustomerPanel(CustomerAccount* account, StorageManager* storage, 
       customerUi(new Ui::CustomerPanel),
       menuControl(new ViewCafeMenuControl(storage)),
       dashboardControl(new ViewCustomerOnlineDashboardControl(storage, account)),
-      orderControl(new PlaceOnlineOrderControl(storage))
+      orderControl(new PlaceOnlineOrderControl(storage)),
+      cancelControl(new CancelOnlineOrderControl(storage))
 {
     customerUi->setupUi(this);
 
@@ -37,6 +39,8 @@ CustomerPanel::CustomerPanel(CustomerAccount* account, StorageManager* storage, 
             this, &CustomerPanel::placeOrder);
     connect(customerUi->updateContactButton, &QPushButton::clicked,
             this, &CustomerPanel::updateContact);
+    connect(customerUi->cancelOrderButton, &QPushButton::clicked,
+            this, &CustomerPanel::cancelCurrentOrder);
 
     connect(customerUi->pointsSpin,
             static_cast<void (QSpinBox::*)(int)>(&QSpinBox::valueChanged),
@@ -61,6 +65,7 @@ CustomerPanel::~CustomerPanel()
     delete dashboardControl;
     delete menuControl;
     delete customerUi;
+    delete cancelControl;
 }
 
 void CustomerPanel::populateMenu()
@@ -222,6 +227,8 @@ void CustomerPanel::refreshDashboard()
     customerUi->addressEdit->setText(customer->getHomeAddress());
 
     Order* current = dashboardControl->getCurrentOrder();
+    customerUi->cancelOrderButton->setEnabled(current != nullptr);
+
     if (!current) {
         customerUi->currentOrderText->setPlainText("You do not have a current order.");
     } else {
@@ -251,7 +258,7 @@ void CustomerPanel::refreshDashboard()
     QStringList historyLines;
 
     if (count == 0) {
-        historyLines << "(No completed or cancelled orders yet.)";
+        historyLines << "(No picked up or cancelled orders yet.)";
     }
 
     for (int i = 0; i < count; ++i) {
@@ -267,21 +274,59 @@ void CustomerPanel::refreshDashboard()
                             .arg(order->getLoyaltyPointsUsed())
                             .arg(order->getAccountCreditUsed(), 0, 'f', 2)
                             .arg(order->getLoyaltyPointsEarned());
+        if (order->getStatus() == Order::Cancelled) {
+            historyLines << QString("  Cancelled: %1   Credit received: $%2")
+                                .arg(order->getCancelledAt().toString("yyyy-MM-dd:HH:mm"))
+                                .arg(order->getAmountCharged() + order->getAccountCreditUsed(), 0, 'f', 2);
+        }
         historyLines << "";
     }
     customerUi->historyText->setPlainText(historyLines.join("\n"));
 }
+
+void CustomerPanel::cancelCurrentOrder()
+{
+    Order* order = dashboardControl->getCurrentOrder();
+    if (!order) {
+        QMessageBox::information(this, "No Current Order", "You do not have a current order to cancel.");
+        refreshDashboard();
+        return;
+    }
+
+    if (QMessageBox::question(this, "Cancel Order", QString("Are you sure you want to cancel order #%1?").arg(order->getOrderNumber())) != QMessageBox::Yes)
+        return;
+
+    int orderNumber = order->getOrderNumber();
+    double creditReceived = order->getAmountCharged() + order->getAccountCreditUsed();
+
+    const QString error = cancelControl->cancelOrder(dashboardControl->getCustomer());
+    if (!error.isEmpty()) {
+        QMessageBox::warning(this, "Unable to Cancel Order", error);
+        refreshDashboard();
+        return;
+    }
+
+    QMessageBox::information(
+        this, "Order Cancelled",
+        QString("Order #%1 has been cancelled.\nAccount credit received: $%2")
+            .arg(orderNumber)
+            .arg(creditReceived, 0, 'f', 2));
+
+    updateTotals();
+    refreshDashboard();
+}
+
 
 void CustomerPanel::updateContact()
 {
     QString email = customerUi->emailEdit->text().trimmed();
     QString address = customerUi->addressEdit->text().trimmed();
 
-    if (dashboardControl->updateEmail(email)) {
+    if (!dashboardControl->updateEmail(email)) {
         QMessageBox::warning(this, "Invalid Information", "Please enter a valid email address.");
         return;
     }
-    if (dashboardControl->updateAddress(address)) {
+    if (!dashboardControl->updateAddress(address)) {
         QMessageBox::warning(this, "Invalid Information", "Please enter a valid home address.");
         return;
     }

@@ -37,6 +37,7 @@ PlaceOnlineOrderControl::OrderSummary PlaceOnlineOrderControl::calculateSummary(
 QString PlaceOnlineOrderControl::placeOrder(CustomerAccount* customer, int pointsUsed, double creditUsed)
 {
     if (!customer) return "No customer is logged in.";
+    if (customer->getCurrentOrder()) return "Only one order can be placed at a time.";
     if (cart.isEmpty()) return "Your order is empty.";
 
     double subtotal = 0.0;
@@ -53,8 +54,10 @@ QString PlaceOnlineOrderControl::placeOrder(CustomerAccount* customer, int point
     Order* order = new Order(customer->getId(), Order::Online, QDateTime::currentDateTime());
     for (const auto& item : cart) order->addItem(item);
     order->applyPayment(pointsUsed, creditUsed);
-    int orderNumber = storage->orders.add(order);
-    order->setOrderNumber(orderNumber);
+    if (!storage->orders.add(order)) {
+        delete order;
+        return "Unable to save the order.";
+    }
 
     customer->deductLoyaltyPoints(pointsUsed);
     customer->deductAccountCredit(creditUsed);

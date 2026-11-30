@@ -57,6 +57,16 @@ const QDateTime& Order::getPlacedAt() const
     return placedAt;
 }
 
+const QDateTime& Order::getCancelledAt() const
+{
+    return cancelledAt;
+}
+
+void Order::setCancelledAt(const QDateTime& cancelledAt)
+{
+    this->cancelledAt = cancelledAt;
+}
+
 void Order::addItem(OrderItem orderItem)
 {
     items.append(orderItem);
@@ -104,6 +114,12 @@ int Order::getLoyaltyPointsEarned() const
 {
     return loyaltyPointsEarned;
 }
+
+void Order::setLoyaltyPointsEarned(int points)
+{
+    loyaltyPointsEarned = points;
+}
+
 
 void Order::applyPayment(int pointsUsed, double creditUsed)
 {

@@ -37,6 +37,7 @@ QVector<Order*> OrderRepository::getHistory(int customerId)
 {
     QVector<Order*> history;
     QSqlQuery query;
+    query.prepare("SELECT order_id FROM orders WHERE customer_id = :customer_id AND status IN ('Picked Up', 'Cancelled') ORDER BY timestamp DESC");
     query.prepare("SELECT order_id FROM orders WHERE customer_id = :customer_id ORDER BY timestamp DESC");
     query.bindValue(":customer_id", customerId);
 
@@ -52,6 +53,23 @@ QVector<Order*> OrderRepository::getHistory(int customerId)
     }
 
     return history;
+}
+
+Order* OrderRepository::getCurrentOrder(int customerId)
+{
+    QSqlQuery query;
+    query.prepare("SELECT order_id FROM orders WHERE customer_id = :customer_id AND status IN ('In Progress', 'Completed')");
+    query.bindValue(":customer_id", customerId);
+
+    if (!query.exec()) {
+        qDebug() << query.lastError().text();
+        return nullptr;
+    }
+
+    if (!query.next())
+        return nullptr;
+
+    return buildOrder(query.value("order_id").toInt());
 }
 
 Order* OrderRepository::buildOrder(int orderId)
@@ -70,6 +88,7 @@ Order* OrderRepository::buildOrder(int orderId)
     double accountCreditUsed = orderQuery.value("account_credit_used").toDouble();
 
     QString placedAt = orderQuery.value("timestamp").toString();
+    QString cancelledAt = orderQuery.value("cancelled_at").toString();
     QString statusString = orderQuery.value("status").toString();
     QString typeString = orderQuery.value("type").toString();
 
@@ -96,7 +115,8 @@ Order* OrderRepository::buildOrder(int orderId)
     Order* order = new Order(customerId, type, QDateTime::fromString(placedAt, Qt::ISODate));
     order->setOrderNumber(orderId);
     order->setStatus(status);
-    order->applyPayment(loyaltyPointsUsed, accountCreditUsed);
+    order->setCancelledAt(QDateTime::fromString(cancelledAt, Qt::ISODate));
+
 
     QSqlQuery itemQuery;
     itemQuery.prepare("SELECT menu_item_id, quantity FROM order_items WHERE order_id = :id");
@@ -119,6 +139,10 @@ Order* OrderRepository::buildOrder(int orderId)
         if (menuItem)
             order->addItem(OrderItem(menuItem, quantity));
     }
+
+    order->applyPayment(loyaltyPointsUsed, accountCreditUsed);
+        if (status == Order::Status::Cancelled)
+            order->setLoyaltyPointsEarned(0);
 
     return order;
 }
@@ -156,6 +180,7 @@ bool OrderRepository::add(Order* order)
     }
 
     int orderId = orderQuery.lastInsertId().toInt();
+    order->setOrderNumber(orderId);
 
     QSqlQuery itemQuery;
     itemQuery.prepare("INSERT INTO order_items (order_id, menu_item_id, quantity) VALUES (:order_id, :menu_item_id, :quantity)");
@@ -182,4 +207,20 @@ bool OrderRepository::add(Order* order)
     }
 
     return QSqlDatabase::database().commit();
+}
+
+bool OrderRepository::update(Order* order)
+{
+    QSqlQuery query;
+    query.prepare("UPDATE orders SET status = :status, cancelled_at = :cancelled_at WHERE order_id = :id");
+    query.bindValue(":status", order->getStatusText());
+    query.bindValue(":cancelled_at", order->getCancelledAt().toString(Qt::ISODate));
+    query.bindValue(":id", order->getOrderNumber());
+
+    if (!query.exec()) {
+        qDebug() << query.lastError().text();
+        return false;
+    }
+
+    return query.numRowsAffected() > 0;
 }

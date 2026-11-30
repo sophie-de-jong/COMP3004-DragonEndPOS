@@ -25,7 +25,7 @@ const QVector<MenuItem*> MenuItemRepository::getAll()
 
     while (query.next()) {
         MenuItem* item = buildMenuItem(
-            query.value("item_id").toInt(),
+            query.value("menu_item_id").toInt(),
             query.value("name").toString(),
             query.value("category").toString(),
             query.value("price").toDouble()
@@ -41,7 +41,7 @@ const QVector<MenuItem*> MenuItemRepository::getAll()
 MenuItem* MenuItemRepository::get(int menuItemId)
 {
     QSqlQuery query;
-    query.prepare("SELECT * FROM menu_items WHERE item_id = :id");
+    query.prepare("SELECT * FROM menu_items WHERE menu_item_id = :id");
     query.bindValue(":id", menuItemId);
 
     if (!query.exec()) {
@@ -53,7 +53,7 @@ MenuItem* MenuItemRepository::get(int menuItemId)
         return nullptr;
 
     return buildMenuItem(
-        query.value("item_id").toInt(),
+        query.value("menu_item_id").toInt(),
         query.value("name").toString(),
         query.value("category").toString(),
         query.value("price").toDouble()
@@ -75,7 +75,7 @@ MenuItem* MenuItemRepository::getByName(const QString& name)
         return nullptr;
 
     return buildMenuItem(
-        query.value("item_id").toInt(),
+        query.value("menu_item_id").toInt(),
         query.value("name").toString(),
         query.value("category").toString(),
         query.value("price").toDouble()
@@ -119,7 +119,7 @@ MenuItem* MenuItemRepository::buildMenuItem(int id, const QString& name, const Q
 bool MenuItemRepository::save(MenuItem* item)
 {
     QSqlQuery query;
-    query.prepare("UPDATE menu_items SET name = :name, category = :category, price = :price WHERE item_id = :id");
+    query.prepare("UPDATE menu_items SET name = :name, category = :category, price = :price WHERE menu_item_id = :id");
     query.bindValue(":name", item->getName());
     query.bindValue(":category", item->getCategoryText());
     query.bindValue(":price", item->getPrice());

@@ -10,6 +10,7 @@
 #include "PlaceOnlineOrderControl.h"
 #include "ViewCafeMenuControl.h"
 #include "ViewCustomerOnlineDashboardControl.h"
+#include "CancelOnlineOrderControl.h"
 #include "MenuItem.h"
 #include "PlaceOnlineOrderControl.h"
 
@@ -32,6 +33,7 @@ private slots:
     void placeOrder();
     void refreshDashboard();
     void updateContact();
+    void cancelCurrentOrder();
 
 private:
     void populateMenu();
@@ -42,6 +44,7 @@ private:
     ViewCafeMenuControl* menuControl;
     ViewCustomerOnlineDashboardControl* dashboardControl;
     PlaceOnlineOrderControl* orderControl;
+    CancelOnlineOrderControl* cancelControl;
 };
 
 #endif // CUSTOMPAGE_H
