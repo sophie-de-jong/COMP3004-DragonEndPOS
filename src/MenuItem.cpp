@@ -49,6 +49,11 @@ double MenuItem::getPrice() const
     return price;
 }
 
+void MenuItem::setPrice(double price)
+{
+    this->price = price;
+}
+
 const QVector<Ingredient>& MenuItem::getRecipe() const
 {
     return recipe;

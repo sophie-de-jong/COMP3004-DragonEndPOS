@@ -13,18 +13,93 @@
   <property name="windowTitle">
    <string>Form</string>
   </property>
-  <widget class="QLabel" name="label">
+  <widget class="QWidget" name="verticalLayoutWidget">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>280</y>
-     <width>221</width>
-     <height>17</height>
+     <x>50</x>
+     <y>46</y>
+     <width>691</width>
+     <height>491</height>
     </rect>
    </property>
-   <property name="text">
-    <string>Welcome to Manager dashboard</string>
-   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QComboBox" name="menuComboBox"/>
+    </item>
+    <item>
+     <layout class="QFormLayout" name="nameCategoryPriceLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="nameTitleLabel">
+        <property name="text">
+         <string>Name:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QLabel" name="nameValueLabel">
+        <property name="text">
+         <string/>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="categoryTitleLabel">
+        <property name="text">
+         <string>Category:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLabel" name="categoryValueLabel">
+        <property name="text">
+         <string/>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="priceTitleLabel">
+        <property name="text">
+         <string>Price:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QLabel" name="priceValueLabel">
+        <property name="text">
+         <string/>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QLabel" name="ingrediantsQuantitieLabel">
+      <property name="text">
+       <string>Quantities &amp; Ingrediants</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QListWidget" name="ingrediantsQuantitiesList"/>
+    </item>
+    <item>
+     <widget class="QLabel" name="newItemPriceLabel">
+      <property name="text">
+       <string>New Item Price:</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QDoubleSpinBox" name="newPriceSpinBox"/>
+    </item>
+    <item>
+     <widget class="QPushButton" name="setNewPriceButton">
+      <property name="text">
+       <string>Set New Price</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
   </widget>
  </widget>
  <resources/>
