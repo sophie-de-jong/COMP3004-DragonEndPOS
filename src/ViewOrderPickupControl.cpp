@@ -7,14 +7,20 @@ ViewOrderPickupControl::ViewOrderPickupControl(StorageManager* storage): storage
 
 bool ViewOrderPickupControl::boundsCheckOrderQueue(const int row)
 {
-    return (row < 0 || row >= storage->orders.getQueue().size());
+    return (row < 0 || row >= storage->orders.getAllCompletedOrder().size());
 }
 
-bool ViewOrderPickupControl::pickupOrder(const int row)
+QString ViewOrderPickupControl::pickupOrder(const int row)
 {
-    Order* order = storage->orders.getQueue().get(row);
+    Order* order = storage->orders.getAllCompletedOrder().get(row);
     order->setStatus(Order::Status::PickedUp);
-    return true;
+    if (!storage->orders.update(order)) return "Unable to pick up the order.";
+    storage->orders.remove(order);
+    return QString();
+}
+
+QString ViewOrderPickupControl::getCustomerName(const int id){
+    return storage->accounts.get(id)->getName();
 }
 
 OrderQueue ViewOrderPickupControl::getPickupOrderQueue(){

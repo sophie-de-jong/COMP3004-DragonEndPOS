@@ -26,7 +26,7 @@
     <item>
      <widget class="QLabel" name="cashierHintLabel">
       <property name="text">
-       <string>Select an order, click Complete Order Pickup:</string>
+       <string>Select an order, click Complete Order Pick Up:</string>
       </property>
      </widget>
     </item>
@@ -36,7 +36,7 @@
     <item>
      <widget class="QPushButton" name="pickupOrderButton">
       <property name="text">
-       <string>Complete Order Pickup</string>
+       <string>Complete Order Pick Up</string>
       </property>
      </widget>
     </item>

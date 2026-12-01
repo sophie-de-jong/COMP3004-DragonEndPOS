@@ -11,7 +11,8 @@ class ViewOrderPickupControl{
 public:
     ViewOrderPickupControl(StorageManager *storage);
     bool boundsCheckOrderQueue(const int row);
-    bool pickupOrder(const int row);
+    QString pickupOrder(const int row);
+    QString getCustomerName(const int id);
     OrderQueue getPickupOrderQueue();
 
 private:
