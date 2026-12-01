@@ -72,6 +72,26 @@ Order* OrderRepository::getCurrentOrder(int customerId)
     return buildOrder(query.value("order_id").toInt());
 }
 
+OrderQueue OrderRepository::getAllCompletedOrder()
+{
+    OrderQueue queue;
+    QSqlQuery query;
+    query.prepare("SELECT order_id FROM orders WHERE status IN ('Completed') ORDER BY timestamp ASC");
+
+    if (!query.exec()) {
+        qDebug() << query.lastError().text();
+        return queue;
+    }
+
+    while (query.next()) {
+        int orderId = query.value("order_id").toInt();
+        Order* order = buildOrder(orderId);
+        if (order) queue.enqueue(order);
+    }
+
+    return queue;
+}
+
 Order* OrderRepository::buildOrder(int orderId)
 {
     QSqlQuery orderQuery;

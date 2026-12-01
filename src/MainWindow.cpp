@@ -58,7 +58,7 @@ void MainWindow::enter_pressed()
     } else if (auto a = dynamic_cast<KitchenStaffAccount*>(account)) {
         panel = new KitchenStaffPanel(a, control.getStorage());
     } else if (auto a = dynamic_cast<CashierAccount*>(account)) {
-        panel = new CashierPanel(a);
+        panel = new CashierPanel(a, control.getStorage());
     } else if (auto a = dynamic_cast<ManagerAccount*>(account)) {
         panel = new ManagerPanel(a);
     } else if (auto a = dynamic_cast<AdminAccount*>(account)) {
