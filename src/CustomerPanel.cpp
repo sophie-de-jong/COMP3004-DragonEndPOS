@@ -316,7 +316,6 @@ void CustomerPanel::cancelCurrentOrder()
     refreshDashboard();
 }
 
-
 void CustomerPanel::updateContact()
 {
     QString email = customerUi->emailEdit->text().trimmed();

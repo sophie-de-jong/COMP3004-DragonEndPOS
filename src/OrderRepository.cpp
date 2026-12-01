@@ -139,7 +139,7 @@ Order* OrderRepository::buildOrder(int orderId)
 
 
     QSqlQuery itemQuery;
-    itemQuery.prepare("SELECT menu_item_id, quantity FROM order_items WHERE order_id = :id");
+    itemQuery.prepare("SELECT menu_item_id, quantity, price FROM order_items WHERE order_id = :id");
     itemQuery.bindValue(":id", orderId);
 
     if (!itemQuery.exec()) {
@@ -153,8 +153,10 @@ Order* OrderRepository::buildOrder(int orderId)
     while (itemQuery.next()) {
         int menuItemId = itemQuery.value("menu_item_id").toInt();
         int quantity = itemQuery.value("quantity").toInt();
+        double price = itemQuery.value("price").toDouble();
 
         MenuItem* menuItem = menuItems.get(menuItemId);
+        menuItem->setPrice(price);
 
         if (menuItem)
             order->addItem(OrderItem(menuItem, quantity));
