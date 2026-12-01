@@ -62,9 +62,9 @@ void ManagerPanel::populateItem()
     int index = managerUi->menuComboBox->currentData().toInt();
     MenuItem* item = menuControl->getMenuItems()[index];
 
-    managerUi->nameValueLabel->setText(QString("%1").arg(item->getCategoryText()));
-    managerUi->categoryValueLabel->setText(QString("%1").arg(item->getName()));
-    managerUi->priceValueLabel->setText(QString("$%1").arg(item->getPrice(), 0,  'f', 2));
+    managerUi->nameLabel->setText(QString("Name: %1").arg(item->getName()));
+    managerUi->categoryLabel->setText(QString("Category: %1").arg(item->getCategoryText()));
+    managerUi->priceLabel->setText(QString("Price: $%1").arg(item->getPrice(), 0,  'f', 2));
 
     for (const auto& ingredient : item->getRecipe()) {
         const QString text = QString("%1 x %2")
