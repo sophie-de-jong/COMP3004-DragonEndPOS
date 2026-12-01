@@ -39,20 +39,24 @@ void KitchenStaffPanel::completeOrder(){
         QMessageBox::information(this, "No Order Selected", "Select an order, then press Complete Order.");
         return;
     }
-    viewOrderQueueControl->completeOrder(row);
+    const QString error = viewOrderQueueControl->completeOrder(row);
+    if (!error.isEmpty()) {
+        QMessageBox::warning(this, "Unable to Complete Order", error);
+    }
     populateOrderQueue();
-
 }
 
 void KitchenStaffPanel::populateOrderQueue(){
     kitchenStaffUi->orderQueueList->clear();
     for (const auto& order : viewOrderQueueControl->getOrderQueue()) {
         QStringList lines;
-        lines << QString("Order #%1  |  %2  |  %3")
+        lines << QString("Order #%1 - %2")
                      .arg(order->getOrderNumber())
-                     .arg(order->getPlacedAt().toString("yyyy-MM-dd HH:mm"))
                      .arg(order->getStatusText());
-        lines << QString("  Items: %1").arg(order->getItemsSummary());
+        lines << QString("Placed: %1").arg(order->getPlacedAt().toString("yyyy-MM-dd HH:mm"));
+        lines << QString("Items:");
+        for (const OrderItem& item : order->getItems())
+            lines << QString("  %1 x %2").arg(item.getQuantity()).arg(item.getMenuItem()->getName());
 
         auto* item = new QListWidgetItem(lines.join("\n"));
         kitchenStaffUi->orderQueueList->addItem(item);

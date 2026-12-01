@@ -9,12 +9,13 @@ bool ViewOrderQueueControl::boundsCheckOrderQueue(const int row)
     return (row < 0 || row >= storage->orders.getQueue().size());
 }
 
-bool ViewOrderQueueControl::completeOrder(const int row)
+QString ViewOrderQueueControl::completeOrder(const int row)
 {
     Order* order = storage->orders.getQueue().get(row);
     order->setStatus(Order::Status::Completed);
+    if (!storage->orders.update(order)) return "Unable to complete the order.";
     storage->orders.remove(order);
-    return true;
+    return QString();
 }
 
 QString ViewOrderQueueControl::getOrderSummary(const int row)

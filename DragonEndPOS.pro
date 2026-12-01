@@ -39,6 +39,7 @@ SOURCES += \
     src/StorageManager.cpp \
     src/ViewCafeMenuControl.cpp \
     src/ViewCustomerOnlineDashboardControl.cpp \
+    src/ViewOrderPickupControl.cpp \
     src/ViewOrderQueueControl.cpp \
     src/main.cpp
 
@@ -71,6 +72,7 @@ HEADERS += \
     src/StorageManager.h \
     src/ViewCafeMenuControl.h \
     src/ViewCustomerOnlineDashboardControl.h \
+    src/ViewOrderPickupControl.h \
     src/ViewOrderQueueControl.h
 
 FORMS += \

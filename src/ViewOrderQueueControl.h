@@ -11,7 +11,7 @@ class ViewOrderQueueControl{
 public:
     ViewOrderQueueControl(StorageManager *storage);
     bool boundsCheckOrderQueue(const int row);
-    bool completeOrder(const int row);
+    QString completeOrder(const int row);
     QString getOrderSummary(const int row);
     OrderQueue getOrderQueue();
 

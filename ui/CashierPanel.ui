@@ -13,18 +13,34 @@
   <property name="windowTitle">
    <string>Form</string>
   </property>
-  <widget class="QLabel" name="label">
+  <widget class="QWidget" name="verticalWidget" native="true">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>280</y>
-     <width>211</width>
-     <height>17</height>
+     <x>70</x>
+     <y>50</y>
+     <width>621</width>
+     <height>471</height>
     </rect>
    </property>
-   <property name="text">
-    <string>Welcome to Cashier dashboard</string>
-   </property>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QLabel" name="cashierHintLabel">
+      <property name="text">
+       <string>Select an order, click Complete Order Pick Up:</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QListWidget" name="pickupOrderList"/>
+    </item>
+    <item>
+     <widget class="QPushButton" name="pickupOrderButton">
+      <property name="text">
+       <string>Complete Order Pick Up</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
   </widget>
  </widget>
  <resources/>

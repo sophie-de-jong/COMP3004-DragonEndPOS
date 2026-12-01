@@ -11,6 +11,7 @@ public:
     OrderQueue getQueue();
     QVector<Order*> getHistory(int customerId);
     Order* getCurrentOrder(int customerId);
+    OrderQueue getAllCompletedOrder();
     bool remove(Order* order);
     bool add(Order* order);
     bool update(Order* order);
