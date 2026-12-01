@@ -11,6 +11,8 @@ public:
     explicit ViewCafeMenuControl(StorageManager* storage);
 
     const QVector<MenuItem*> getMenuItems() const;
+    MenuItem* getMenuItemByName(const QString& name);
+    bool saveMenuItem(MenuItem* item);
 
 private:
     StorageManager* storage;

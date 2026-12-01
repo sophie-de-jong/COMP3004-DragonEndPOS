@@ -316,7 +316,6 @@ void CustomerPanel::cancelCurrentOrder()
     refreshDashboard();
 }
 
-
 void CustomerPanel::updateContact()
 {
     QString email = customerUi->emailEdit->text().trimmed();
@@ -334,3 +333,4 @@ void CustomerPanel::updateContact()
     QMessageBox::information(this, "Contact Information Updated", "Your email address and home address have been updated.");
     refreshDashboard();
 }
+

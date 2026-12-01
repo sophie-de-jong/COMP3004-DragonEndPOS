@@ -21,6 +21,7 @@ public:
     Category getCategory() const;
     QString getCategoryText() const;
     double getPrice() const;
+    void setPrice(double price);
     const QVector<Ingredient>& getRecipe() const;
 
 private:
