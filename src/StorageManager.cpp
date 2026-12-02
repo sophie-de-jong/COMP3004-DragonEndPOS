@@ -8,7 +8,7 @@ StorageManager::StorageManager()
     : accounts(), menuItems(), orders()
 {
     db = QSqlDatabase::addDatabase("QSQLITE");
-    QString dbPath = QCoreApplication::applicationDirPath() + "/DragonEndPOS.db";
+    QString dbPath = QCoreApplication::applicationDirPath() + "/dragonEndPOS.sqlite3";
 
     db.setDatabaseName(dbPath);
 

@@ -1,5 +1,6 @@
 #include "ViewCustomerOnlineDashboardControl.h"
 #include "CustomerAccount.h"
+#include <QDebug>
 #include <algorithm>
 
 ViewCustomerOnlineDashboardControl::ViewCustomerOnlineDashboardControl(StorageManager* storage, CustomerAccount* customer)

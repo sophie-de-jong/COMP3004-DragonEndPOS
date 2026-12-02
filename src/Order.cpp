@@ -57,12 +57,12 @@ const QDateTime& Order::getPlacedAt() const
     return placedAt;
 }
 
-const QDateTime& Order::getCancelledAt() const
+const QDateTime& Order::getFinishedAt() const
 {
     return cancelledAt;
 }
 
-void Order::setCancelledAt(const QDateTime& cancelledAt)
+void Order::setFinishedAt(const QDateTime& cancelledAt)
 {
     this->cancelledAt = cancelledAt;
 }

@@ -15,8 +15,8 @@ PlaceOnlineOrderControl::OrderSummary PlaceOnlineOrderControl::calculateSummary(
     double subtotal, int availablePoints, double availableCredit, int requestedPoints, double requestedCredit)
 {
     OrderSummary summary;
-    summary.subtotal = subtotal;
-    summary.tax = subtotal * Order::TaxRate;
+    summary.subtotal = qRound(subtotal * 100.0) / 100.0;
+    summary.tax = qRound(subtotal * Order::TaxRate * 100.0) / 100.0;
     summary.finalPrice = summary.subtotal + summary.tax;
 
     summary.maxPointsAllowed = Order::maxRedeemablePoints(subtotal, availablePoints);
@@ -49,7 +49,7 @@ QString PlaceOnlineOrderControl::placeOrder(CustomerAccount* customer, int point
     OrderSummary summary = calculateSummary(subtotal, customer->getLoyaltyPointsBalance(), customer->getAccountCreditBalance(), pointsUsed, creditUsed);
 
     if (pointsUsed > summary.maxPointsAllowed) return "Invalid loyalty points amount.";
-    if (creditUsed > summary.maxCreditAllowed + 1e-9) return "Invalid account credit amount.";
+    if (creditUsed > summary.maxCreditAllowed) return "Invalid account credit amount.";
 
     Order* order = new Order(customer->getId(), Order::Online, QDateTime::currentDateTime());
     for (const auto& item : cart) order->addItem(item);

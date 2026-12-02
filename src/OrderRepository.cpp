@@ -108,7 +108,7 @@ Order* OrderRepository::buildOrder(int orderId)
     double accountCreditUsed = orderQuery.value("account_credit_used").toDouble();
 
     QString placedAt = orderQuery.value("timestamp").toString();
-    QString cancelledAt = orderQuery.value("cancelled_at").toString();
+    QString finishedAt = orderQuery.value("finished_at").toString();
     QString statusString = orderQuery.value("status").toString();
     QString typeString = orderQuery.value("type").toString();
 
@@ -135,7 +135,7 @@ Order* OrderRepository::buildOrder(int orderId)
     Order* order = new Order(customerId, type, QDateTime::fromString(placedAt, Qt::ISODate));
     order->setOrderNumber(orderId);
     order->setStatus(status);
-    order->setCancelledAt(QDateTime::fromString(cancelledAt, Qt::ISODate));
+    order->setFinishedAt(QDateTime::fromString(finishedAt, Qt::ISODate));
 
 
     QSqlQuery itemQuery;
@@ -205,12 +205,13 @@ bool OrderRepository::add(Order* order)
     order->setOrderNumber(orderId);
 
     QSqlQuery itemQuery;
-    itemQuery.prepare("INSERT INTO order_items (order_id, menu_item_id, quantity) VALUES (:order_id, :menu_item_id, :quantity)");
+    itemQuery.prepare("INSERT INTO order_items (order_id, menu_item_id, quantity, price) VALUES (:order_id, :menu_item_id, :quantity, :price)");
 
     for (const OrderItem& item : order->getItems()) {
         itemQuery.bindValue(":order_id", orderId);
         itemQuery.bindValue(":menu_item_id", item.getMenuItem()->getId());
         itemQuery.bindValue(":quantity", item.getQuantity());
+        itemQuery.bindValue(":price", item.getMenuItem()->getPrice());
         if (!itemQuery.exec()) {
             qDebug() << itemQuery.lastError().text();
             QSqlDatabase::database().rollback();
@@ -234,9 +235,9 @@ bool OrderRepository::add(Order* order)
 bool OrderRepository::update(Order* order)
 {
     QSqlQuery query;
-    query.prepare("UPDATE orders SET status = :status, cancelled_at = :cancelled_at WHERE order_id = :id");
+    query.prepare("UPDATE orders SET status = :status, finished_at = :finished_at WHERE order_id = :id");
     query.bindValue(":status", order->getStatusText());
-    query.bindValue(":cancelled_at", order->getCancelledAt().toString(Qt::ISODate));
+    query.bindValue(":finished_at", order->getFinishedAt().toString(Qt::ISODate));
     query.bindValue(":id", order->getOrderNumber());
 
     if (!query.exec()) {

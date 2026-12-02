@@ -14,8 +14,12 @@ QString ViewOrderPickupControl::pickupOrder(const int row)
 {
     Order* order = storage->orders.getAllCompletedOrder().get(row);
     order->setStatus(Order::Status::PickedUp);
+    order->setFinishedAt(QDateTime::currentDateTime());
+    if (auto* account = dynamic_cast<CustomerAccount*>(storage->accounts.get(order->getCustomerId()))) {
+            account->addLoyaltyPoints(order->getLoyaltyPointsEarned());
+            storage->accounts.save(account);
+    }
     if (!storage->orders.update(order)) return "Unable to pick up the order.";
-    storage->orders.remove(order);
     return QString();
 }
 

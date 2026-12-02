@@ -73,14 +73,14 @@
      </layout>
     </item>
     <item>
-     <widget class="QLabel" name="ingrediantsQuantitieLabel">
+     <widget class="QLabel" name="ingredientsLabel">
       <property name="text">
-       <string>Quantities &amp; Ingrediants</string>
+       <string>Ingredients</string>
       </property>
      </widget>
     </item>
     <item>
-     <widget class="QListWidget" name="ingrediantsQuantitiesList"/>
+     <widget class="QListWidget" name="ingredientsList"/>
     </item>
     <item>
      <widget class="QLabel" name="newItemPriceLabel">
