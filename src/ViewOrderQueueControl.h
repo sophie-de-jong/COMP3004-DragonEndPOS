@@ -13,6 +13,7 @@ public:
     bool boundsCheckOrderQueue(const int row);
     QString completeOrder(const int row);
     QString getOrderSummary(const int row);
+    QString getCustomerName(const int id);
     OrderQueue getOrderQueue();
 
 private:
