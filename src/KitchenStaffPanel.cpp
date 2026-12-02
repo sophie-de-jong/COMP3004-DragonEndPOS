@@ -53,6 +53,7 @@ void KitchenStaffPanel::populateOrderQueue(){
         lines << QString("Order #%1 - %2")
                      .arg(order->getOrderNumber())
                      .arg(order->getStatusText());
+        lines << QString("Customer: %1").arg(viewOrderQueueControl->getCustomerName(order->getCustomerId()));
         lines << QString("Placed: %1").arg(order->getPlacedAt().toString("yyyy-MM-dd HH:mm"));
         lines << QString("Items:");
         for (const OrderItem& item : order->getItems())

@@ -38,7 +38,6 @@ QVector<Order*> OrderRepository::getHistory(int customerId)
     QVector<Order*> history;
     QSqlQuery query;
     query.prepare("SELECT order_id FROM orders WHERE customer_id = :customer_id AND status IN ('Picked Up', 'Cancelled') ORDER BY timestamp DESC");
-    query.prepare("SELECT order_id FROM orders WHERE customer_id = :customer_id ORDER BY timestamp DESC");
     query.bindValue(":customer_id", customerId);
 
     if (!query.exec()) {
