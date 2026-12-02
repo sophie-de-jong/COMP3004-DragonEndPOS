@@ -85,7 +85,7 @@ FORMS += \
     ui/Panel.ui
 
 # Copy db to build directory on first build
-copydb.commands = test -f $$OUT_PWD/DragonEndPOS.db || cp $$PWD/DragonEndPOS.db $$OUT_PWD/
+copydb.commands = test -f $$OUT_PWD/dragonEndPOS.sqlite3 || cp $$PWD/dragonEndPOS.sqlite3 $$OUT_PWD/
 
 QMAKE_EXTRA_TARGETS += copydb
 PRE_TARGETDEPS += copydb

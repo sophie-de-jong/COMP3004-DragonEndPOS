@@ -86,15 +86,9 @@ void CustomerPanel::populateMenu()
 
     for (int i = 0; i < items.size(); ++i) {
         MenuItem* item = items[i];
-        QString category;
-        switch (item->getCategory()) {
-        case MenuItem::Sandwich:     category = "Sandwich";      break;
-        case MenuItem::HotBeverage:  category = "Hot Beverage";  break;
-        case MenuItem::ColdBeverage: category = "Cold Beverage"; break;
-        }
 
         const QString text = QString("[%1] %2 - $%3")
-                                 .arg(category)
+                                 .arg(item->getCategoryText())
                                  .arg(item->getName())
                                  .arg(item->getPrice(), 0, 'f', 2);
 
@@ -276,8 +270,12 @@ void CustomerPanel::refreshDashboard()
                             .arg(order->getLoyaltyPointsEarned());
         if (order->getStatus() == Order::Cancelled) {
             historyLines << QString("  Cancelled: %1   Credit received: $%2")
-                                .arg(order->getCancelledAt().toString("yyyy-MM-dd:HH:mm"))
+                                .arg(order->getFinishedAt().toString("yyyy-MM-dd:HH:mm"))
                                 .arg(order->getAmountCharged() + order->getAccountCreditUsed(), 0, 'f', 2);
+        }
+        if (order->getStatus() == Order::PickedUp) {
+            historyLines << QString("  Picked up: %1")
+                                .arg(order->getFinishedAt().toString("yyyy-MM-dd:HH:mm"));
         }
         historyLines << "";
     }

@@ -30,8 +30,8 @@ public:
     Status getStatus() const;
     void setStatus(Status status);
     const QDateTime& getPlacedAt() const;
-    const QDateTime& getCancelledAt() const;
-    void setCancelledAt(const QDateTime& cancelledAt);
+    const QDateTime& getFinishedAt() const;
+    void setFinishedAt(const QDateTime& finishedAt);
 
     void addItem(OrderItem orderItem);
     const QVector<OrderItem>& getItems() const;

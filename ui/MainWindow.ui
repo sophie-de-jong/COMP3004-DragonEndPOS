@@ -61,7 +61,7 @@
              <set>Qt::AlignCenter</set>
             </property>
             <property name="placeholderText">
-             <string>Name/Username</string>
+             <string>Username or ID</string>
             </property>
             <property name="clearButtonEnabled">
              <bool>false</bool>

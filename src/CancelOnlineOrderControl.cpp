@@ -17,7 +17,7 @@ QString CancelOnlineOrderControl::cancelOrder(CustomerAccount* customer)
 
     Order::Status previousStatus = order->getStatus();
     order->setStatus(Order::Cancelled);
-    order->setCancelledAt(QDateTime::currentDateTime());
+    order->setFinishedAt(QDateTime::currentDateTime());
     if (!storage->orders.update(order)) return "Unable to cancel the order.";
     storage->orders.remove(order);
 
