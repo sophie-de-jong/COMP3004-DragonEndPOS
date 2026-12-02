@@ -1,5 +1,5 @@
 # COMP3004-DragonEndPOS
-DragonEndPOS project repository for COMP 3000.
+DragonEndPOS project repository for COMP 3004.
 
 ## Installation, Build and Launch
 Open in Qt Creator after unzipping the submission:
