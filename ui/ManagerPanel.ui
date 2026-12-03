@@ -29,44 +29,23 @@
     <item>
      <layout class="QFormLayout" name="nameCategoryPriceLayout">
       <item row="0" column="0">
-       <widget class="QLabel" name="nameTitleLabel">
+       <widget class="QLabel" name="nameLabel">
         <property name="text">
          <string>Name:</string>
         </property>
        </widget>
       </item>
-      <item row="0" column="1">
-       <widget class="QLabel" name="nameValueLabel">
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="categoryTitleLabel">
-        <property name="text">
-         <string>Category:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QLabel" name="categoryValueLabel">
-        <property name="text">
-         <string/>
-        </property>
-       </widget>
-      </item>
       <item row="2" column="0">
-       <widget class="QLabel" name="priceTitleLabel">
+       <widget class="QLabel" name="priceLabel">
         <property name="text">
          <string>Price:</string>
         </property>
        </widget>
       </item>
-      <item row="2" column="1">
-       <widget class="QLabel" name="priceValueLabel">
+      <item row="1" column="0">
+       <widget class="QLabel" name="categoryLabel">
         <property name="text">
-         <string/>
+         <string>Category:</string>
         </property>
        </widget>
       </item>
